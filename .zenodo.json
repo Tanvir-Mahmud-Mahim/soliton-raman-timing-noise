@@ -1,13 +1,29 @@
 {
-  "title": "soliton-raman-timing-noise: code and data for \"Thermal Raman noise in the timing of soliton microcombs\"",
+  "title": "soliton-raman-timing-noise: code and data for \"The Raman self-frequency shift predicts a thermal timing noise in soliton microcombs\"",
   "upload_type": "software",
-  "description": "Linearized and stochastic Lugiato-Lefever theory of soliton microcomb timing diffusion driven by vacuum noise and by thermal and zero-point Raman (phonon) noise of silica, with the full delayed Raman response. Includes the material-factor law, independent checks (collective coordinates, stochastic simulations, grid convergence, comparison with the analytic quantum-diffusion model), device predictions, all code, raw data, run logs and figures.",
+  "description": "Code, data, run logs and figures for a theory paper showing that thermal and zero-point Raman (phonon) noise of the resonator glass adds to the vacuum noise that makes soliton microcombs diffuse in time. By the fluctuation-dissipation theorem the Raman noise is fixed by the measured Raman self-frequency shift: at room temperature the Raman-to-vacuum ratio is 6.4 (kB T/hbar) tau_R (detuning/linewidth). Includes linearized and stochastic Lugiato-Lefever calculations with the full delayed Raman response, independent checks, predictions for silica and silicon nitride devices, and comparisons with published measurements.",
   "creators": [
-    {"name": "Mahim, Tanvir M.", "affiliation": "BRAC University"},
-    {"name": "Rahman, M. Mosaddequr", "affiliation": "BRAC University"},
-    {"name": "Mohsin, Abu S. M.", "affiliation": "BRAC University"}
+    {
+      "name": "Mahim, Tanvir M.",
+      "affiliation": "BRAC University"
+    },
+    {
+      "name": "Rahman, M. Mosaddequr",
+      "affiliation": "BRAC University"
+    },
+    {
+      "name": "Mohsin, Abu S. M.",
+      "affiliation": "BRAC University"
+    }
   ],
   "license": "Apache-2.0",
-  "keywords": ["soliton microcomb", "timing jitter", "Raman scattering", "quantum noise", "fluctuation-dissipation theorem", "Lugiato-Lefever equation"],
+  "keywords": [
+    "soliton microcomb",
+    "timing jitter",
+    "Raman scattering",
+    "fluctuation-dissipation theorem",
+    "quantum noise",
+    "Lugiato-Lefever equation"
+  ],
   "version": "1.0.0"
 }
