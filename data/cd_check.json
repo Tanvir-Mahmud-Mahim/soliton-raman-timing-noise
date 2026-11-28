@@ -1,0 +1,14 @@
+{
+ "raman_fraction": 0.17998875953960125,
+ "mean_delay_fs": 6.573368654234235,
+ "tauR_fs": 1.1831324700721182,
+ "F0_from_tauR": 0.04646883129267051,
+ "F0_numeric": 0.046468831308445736,
+ "F0_printed": 0.046,
+ "G_long_pulse_coeff": 6.4,
+ "G_coeff_expected": 6.4,
+ "I_over_F0": 0.26666666666666666,
+ "I_expected": 0.26666666666666666,
+ "mapped_coeff": 6.4,
+ "note": "mapped_coeff should equal 32/5 = 6.4"
+}
