@@ -24,6 +24,58 @@ def check_overflow(fig, name):
                 tb = t.get_window_extent(r)
                 if tb.x0 < fb.x0 - 0.5 or tb.x1 > fb.x1 + 0.5 or tb.y0 < fb.y0 - 0.5 or tb.y1 > fb.y1 + 0.5: bad.append(f"text '{t.get_text()[:25]}'")
     print(name, "overflow:", bad if bad else "none")
+    clash = check_clash(fig)
+    print(name, "clashes:", clash if clash else "none")
+
+def _data_points(ax, r):
+    """Display-space points of everything drawn as data: lines (densely sampled, padded by marker size),
+    scatter markers and bars. Shaded bands (fill_between) are not counted."""
+    import numpy as np
+    pts = []
+    for ln in ax.lines:
+        if not ln.get_visible(): continue
+        xy = ln.get_transform().transform(np.asarray(ln.get_xydata(), float))
+        xy = xy[np.all(np.isfinite(xy), axis=1)]
+        pad = ln.get_markersize()*fig_dpi(ax)/72/2 if ln.get_marker() not in (None, "None", "", " ") else ln.get_linewidth()*fig_dpi(ax)/72/2
+        if ln.get_linestyle() not in ("None", "", " ") and len(xy) > 1:
+            seg = [np.linspace(xy[i], xy[i+1], 40) for i in range(len(xy) - 1)]; xy = np.vstack(seg)
+        pts.append((xy, pad, f"line '{ln.get_label()}'"))
+    import matplotlib.patches as mpatches
+    for pa in ax.patches:
+        if type(pa) is not mpatches.Rectangle: continue      # bars only; schematic shapes are checked by eye
+        try:
+            bb = pa.get_window_extent(r); xs = np.linspace(bb.x0, bb.x1, 8); ys = np.linspace(bb.y0, bb.y1, 8)
+            pts.append((np.array([(x, y) for x in xs for y in ys]), 0.0, f"patch {type(pa).__name__}"))
+        except Exception: pass
+    return pts
+def fig_dpi(ax): return ax.figure.dpi
+def _hits(bb, pts, m=1.0):
+    import numpy as np
+    for xy, pad, who in pts:
+        if len(xy) and np.any((xy[:, 0] > bb.x0 - pad - m) & (xy[:, 0] < bb.x1 + pad + m) & (xy[:, 1] > bb.y0 - pad - m) & (xy[:, 1] < bb.y1 + pad + m)):
+            return who
+    return None
+def check_clash(fig):
+    """Legends or in-plot labels that sit on top of plotted data, or labels that overlap each other."""
+    fig.canvas.draw(); r = fig.canvas.get_renderer(); out = []
+    for ax in fig.axes:
+        pts = _data_points(ax, r); boxes = []
+        lg = ax.get_legend()
+        if lg is not None:
+            lb = lg.get_window_extent(r)
+            w = _hits(lb, pts)
+            if w: out.append(f"legend of '{ax.get_title(loc='left')}' covers {w}")
+            boxes.append(("legend", lb))
+        for t in ax.texts:
+            if not t.get_text().strip(): continue
+            import matplotlib.text as mtext
+            tb = mtext.Text.get_window_extent(t, r)      # text box only (an annotation's arrow may touch its target)
+            w = _hits(tb, pts)
+            if w: out.append(f"label '{t.get_text()[:28]}' covers {w}")
+            for nm, b in boxes:
+                if tb.overlaps(b): out.append(f"label '{t.get_text()[:28]}' overlaps {nm}")
+            boxes.append((t.get_text()[:15], tb))
+    return out
 def save(fig, name):
     fig.tight_layout(); check_overflow(fig, name); fig.savefig(OUT + name + ".pdf"); fig.savefig(OUT + name + ".png"); plt.close(fig)
 def lab(a, s): a.set_title(s, loc="left", fontsize=8, fontweight="bold")
@@ -53,20 +105,20 @@ def fig3():
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.25))
     a = ax[0]
     cc = {k: x for k, x in v["check1_collective_coordinate"].items() if isinstance(x, dict)}
-    a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates (ratio)")
+    a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates")
     mc6 = v["check2_stochastic_nonlinear_LLE"]["D6_N128_L8_dt8e-4"]; mc16 = v["check2_stochastic_nonlinear_LLE"]["D16_N128_L6_dt4e-4"]
-    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE, vacuum")
-    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE, Raman")
+    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE: vacuum")
+    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE: Raman")
     ex = [d[f"{m}_300K"] for d in p.values() for m in ("HC", "LA")]; lw = [d["dw_over_kappa"]*d[f"G_{m}_300K"] for d in p.values() for m in ("HC", "LA")]
-    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3) (ratio, HC and LA)")
-    lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(lim)
+    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3): HC, LA")
+    lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(0.2, 60)
     a.set_xlabel("exact linear theory"); a.set_ylabel("independent method"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
     a = ax[1]; w = np.array(sp["w_over_kappa"])
     a.loglog(w, sp["vac_noRaman"], color=INK2, ls=":", label="vacuum-only model")
     a.loglog(w, sp["vac"], color=C2, label="vacuum, with Raman shift")
     a.loglog(w, sp["raman300"], color=C3, label="Raman, 300 K")
     a.loglog(w, sp["raman0"], color=C4, ls="--", label="Raman, 0 K")
-    a.set_xlabel(r"Offset frequency $\omega/\kappa$"); a.set_ylabel(r"$\omega^2 S_t$ (vacuum units)"); a.legend(fontsize=6.5, loc="lower left", handlelength=1.6); lab(a, "(b)")
+    a.set_xlabel(r"Offset frequency $\omega/\kappa$"); a.set_ylabel(r"$\omega^2 S_t$ (vacuum units)"); a.set_ylim(1e-8, 20); a.legend(fontsize=6.3, loc="lower left", ncol=1, handlelength=1.6, borderaxespad=0.3, labelspacing=0.25); lab(a, "(b)")
     save(fig, "fig3_validation")
 
 def fig4():
@@ -81,7 +133,7 @@ def fig4():
     a.axhline(1, color=INK, lw=1, ls="--", label="vacuum-only model")
     a.set_xticks(x); a.set_xticklabels(["S (simulation set)", "A (21.9 GHz)", "B (9.4 GHz)", "C (9.4 GHz)"])
     a.set_xlabel("device (Table 1)"); a.set_ylabel("diffusion / vacuum-only")
-    a.set_ylim(0, 10.5); a.legend(fontsize=6.5, loc="upper left", ncol=5, columnspacing=0.6, handlelength=1.0, handletextpad=0.4); lab(a, "(a) 300 K")
+    a.set_ylim(0, 11.8); a.legend(fontsize=6.5, loc="upper left", ncol=5, columnspacing=0.6, handlelength=1.0, handletextpad=0.4); lab(a, "(a) 300 K")
     a = ax[1]
     a.plot(t["T"], t["total_over_vac0"], "o-", color=C3, ms=3); a.axhline(1, color=INK, lw=1, ls="--")
     a.set_xlabel("Temperature (K)"); a.set_ylabel("diffusion / vacuum-only"); a.set_ylim(0, None); lab(a, "(b) device A")
@@ -89,7 +141,7 @@ def fig4():
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
     a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
-    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.legend(fontsize=7); lab(a, "(c) fixed detuning")
+    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.06, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
     save(fig, "fig4_predictions")
 
 def fig5():

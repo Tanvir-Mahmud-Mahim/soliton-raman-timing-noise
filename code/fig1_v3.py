@@ -62,7 +62,7 @@ wiggle(-1.62, 0.55, -1.08, 0.30)                       # through internal loss (
 wiggle(1.62, 0.55, 1.08, 0.30)
 a.text(-0.30, yb - 0.66, "vacuum noise enters through the coupling\nand the internal loss (total loss rate $\\kappa$)",
        ha="center", va="top", color=C2, fontsize=6.8)
-a.text(0.0, 0.05, "glass vibrations\n(thermal + zero-point)\n= Raman noise", ha="center", va="center", color=C3, fontsize=6.8)
+a.text(0.0, 0.05, "glass vibrations\n(thermal + zero-point)\n= Raman noise", ha="center", va="center", color=C3, fontsize=6.3)
 a.set_xlim(-1.8, 1.8); a.set_ylim(-2.15, 1.62)
 a.text(-1.8, 1.62, "(a)", fontsize=8.5, fontweight="bold", va="top")
 
