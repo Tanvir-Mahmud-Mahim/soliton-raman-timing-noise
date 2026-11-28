@@ -1,5 +1,5 @@
 """Figures for the Raman-noise manuscript."""
-import json, numpy as np, matplotlib
+import json, sys, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
@@ -11,9 +11,9 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": INK2,
                      "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5,
-                     "lines.linewidth": 1.5, "legend.frameon": False, "savefig.dpi": 300})
+                     "lines.linewidth": 1.5, "legend.frameon": False, "savefig.dpi": 300, "pdf.fonttype": 42, "ps.fonttype": 42})
 W1, W2 = 3.35, 6.9
-OUT = "../figures/"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "../figures/"
 def save(fig, name):
     fig.tight_layout(); fig.savefig(OUT + name + ".pdf"); fig.savefig(OUT + name + ".png"); plt.close(fig)
 
@@ -115,4 +115,4 @@ def fig4():
     save(fig, "fig4_predictions")
 
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4()
+    fig1()   # Figs. 2-5 of the paper: figs_v2.py (fig2-fig4 here are earlier versions)
