@@ -124,7 +124,7 @@ def fig3():
 def fig4():
     fd = json.load(open("final_devices.json")); t = json.load(open("final_cal_temperature.json")); c = json.load(open("final_cal_coupling.json"))
     names = ["sim", "fig2a", "fig2b", "fig3d"]; cal = {n: json.load(open(f"calib_{n}.json")) for n in names}
-    fig = plt.figure(figsize=(W2, 3.55)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
+    fig = plt.figure(figsize=(W2, 3.35)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
     ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
     a = ax[0]; x = np.arange(4); wd = 0.16
     for j, (lbl, col) in enumerate((("shock time 1.8 fs", C3), ("2.49 fs", C1), ("2.7 fs", C4))):
@@ -141,12 +141,12 @@ def fig4():
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
     a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
-    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.06, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
+    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.03, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
     save(fig, "fig4_predictions")
 
 def fig5():
     pts = json.load(open("map_points.json"))
-    fig, a = plt.subplots(figsize=(4.2, 2.6)); x = np.logspace(-0.3, 1.6, 100)
+    fig, a = plt.subplots(figsize=(4.2, 2.45)); x = np.logspace(-0.3, 1.6, 100)
     a.fill_between(x, PREF*1.8*x, PREF*2.7*x, color=C1, alpha=0.25, lw=0, label="silica resonators (1.8 to 2.7 fs)")
     a.fill_between(x, PREF*0.64*x, PREF*0.73*x, color=C2, alpha=0.35, lw=0, label="silicon nitride (0.64 to 0.73 fs)")
     a.axhline(1, color=INK, lw=0.8, ls="--")
