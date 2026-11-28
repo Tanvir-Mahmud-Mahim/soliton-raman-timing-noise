@@ -1,0 +1,32 @@
+{
+ "kappa0_MHz": 1.824664990870359,
+ "f2_at_stated_linewidth": 1.2375755761598752,
+ "cases": {
+  "stated 7.0 MHz": {
+   "allowed_kappa_MHz": [
+    2.5595619780989045,
+    6.358190409520476
+   ]
+  },
+  "width 16.0 MHz": {
+   "allowed_kappa_MHz": null
+  }
+ },
+ "zeta_stated": 7.330382858376184,
+ "max_f2": 4.502929276254862,
+ "kappa_at_max_f2_MHz": 2.736728336416821,
+ "min_power_mW_for_16MHz": 74.83041565039885,
+ "min_power_mW_for_7MHz": 32.73830684704951,
+ "if_40mW_is_absorbed": {
+  "stated 7.0 MHz": [
+   1.8300000000000003,
+   20.0
+  ],
+  "width 16.0 MHz": null,
+  "fiber_power_mW_at_stated_linewidth": 234.64372433545782,
+  "absorbed_fraction_at_allowed_edges": [
+   0.8189331345948437,
+   0.8183484645610889
+  ]
+ }
+}
