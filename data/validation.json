@@ -1,0 +1,54 @@
+{
+ "check1_collective_coordinate": {
+  "note": "momentum-kick estimate vs exact linear (Blow-Wood unless noted, 300 K, Bao sim geometry)",
+  "D6": {
+   "cc": 1.114,
+   "exact": 1.174
+  },
+  "D16": {
+   "cc": 3.078,
+   "exact": 3.103
+  },
+  "D30.5": {
+   "cc": 6.027,
+   "exact": 6.041
+  },
+  "D30.5_HC": {
+   "cc": 11.578,
+   "exact": 11.605
+  }
+ },
+ "check2_stochastic_nonlinear_LLE": {
+  "note": "diffusion (w^2 S at low offset, vacuum units, continuum normalization); MSD estimator where available",
+  "D6_N128_L8_dt8e-4": {
+   "vac_mc": 0.367,
+   "vac_exact": 0.352,
+   "raman_mc": 0.407,
+   "raman_exact": 0.413,
+   "estimator": "variance growth, M=400"
+  },
+  "D16_N128_L6_dt4e-4": {
+   "vac_mc": [
+    0.654,
+    0.591
+   ],
+   "vac_exact": 0.624,
+   "raman_mc": [
+    1.857,
+    1.969
+   ],
+   "raman_exact": 1.935,
+   "estimator": "MSD, M=400 x 2 seeds"
+  },
+  "discarded": "first runs with dt=1e-3, N=256, L=10 suffered split-step instability (k_max^2 dt = 6.5 > pi); D16 solitons were lost"
+ },
+ "check3_gain_anchor": {
+  "HC_peak_gR_1.55um_n2_2.6e-20": "5.1e-14 m/W",
+  "relative_gain_HC_1_2_3_4_THz": [
+   0.076,
+   0.165,
+   0.218,
+   0.25
+  ]
+ }
+}
