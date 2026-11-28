@@ -4,6 +4,7 @@ title: "soliton-raman-timing-noise: code and data for the Raman self-frequency s
 version: 1.0.1
 date-released: 2026-11-28
 license: Apache-2.0
+doi: 10.5281/zenodo.24623372
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/soliton-raman-timing-noise"
 authors:
   - family-names: Mahim
