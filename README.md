@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
@@ -26,20 +26,25 @@ already shows. This repository contains all code, data, logs and figures behind 
   (delayed Raman response included, shock time fixed to the measured values) predicts 4.5 to 7.4 times the
   diffusion of the vacuum-only model that was reported to fit the data (5.5 to 8.4 with the fiber calibration).
 * **Absolute data.** Jeong et al. (Optica 7, 1108 (2020)) state the linewidth (1.2e7 rad/s), detuning (4.4e7 rad/s) and Kerr shift
-  per photon (1.6e-3 rad/s, which fixes gamma = 2.75 /W/km) of a 22 GHz silica wedge comb and measured 7.3e-40 s^2/Hz at 1 MHz
-  (detection floor 4e-40). With these parameters the vacuum-only model gives 7.8e-40 s^2/Hz and the full model 2.1e-39 to 2.8e-39
-  s^2/Hz (shock times 1.8 to 2.7 fs). That is 2.9 to 3.8 times the measurement. If the stated linewidth is the intrinsic one and the resonator was critically coupled (3.65 MHz), the full model is 1.2 to 1.5 times the measurement; with the detuning implied by the measured spectral width (16 MHz) it is 3.0 to 10 times. The vacuum-only model is within a factor of 1.7 of the measurement in all four readings. Their supplement (Fig. S2) attributes the measured jitter to intensity-noise coupling and puts the resolution limit just above 1 MHz, so the 1 MHz value is an upper limit on the comb's own noise. For Kwon et al. (Nat. Commun. 13, 381 (2022), -141 dBc/Hz at 100 kHz) the stated
-  detuning (16 MHz) does not match the stated dispersion and 350 fs width (2.8 or 8.8 MHz) and the loaded linewidth is not stated;
-  over these readings the vacuum-only model gives -153.6 to -145.8 dBc/Hz and the full model -150.8 to -137.9 dBc/Hz, so that
-  measurement cannot separate the models. Their Supplementary Note 3 places the measured noise within 10 dB above their own vacuum-only
-  projection from 30 kHz, limited by detection noise above 300 kHz; no loaded linewidth is given.
+  per photon (1.6e-3 rad/s, which fixes gamma = 2.75 /W/km) of a 22 GHz silica wedge comb and measured 7.3e-40 s^2/Hz at 1 MHz.
+  Their supplement (Fig. S2) attributes the jitter to intensity-noise coupling and puts the resolution limit just above 1 MHz, so this
+  is an upper limit on the comb's own noise. The stated linewidth equals, within rounding, the intrinsic linewidth from the stated Q.
+  With 40 mW in the fiber, a soliton at the stated detuning exists only for loaded linewidths of 2.6 to 6.4 MHz (soliton existence
+  condition of Herr et al. 2014; `jeong_power.py`); the 16 MHz detuning implied by the spectral width would need at least 75 mW.
+  Over the stated linewidth and this range the full model gives 0.65 to 3.8 times the measured upper limit and the vacuum-only model
+  0.45 to 1.08 times (`absolute.py`, `data/abs_jeong_*.json`), so this measurement cannot separate the models.
+  For Kwon et al. (Nat. Commun. 13, 381 (2022), -141 dBc/Hz at 100 kHz) the stated detuning (16 MHz) does not match the stated
+  dispersion and 350 fs width (2.8 or 8.8 MHz) and no loaded linewidth is given (also not in their Supplementary Information);
+  across these readings the vacuum-only model gives -153.6 to -145.8 dBc/Hz and the full model -150.8 to -137.9 dBc/Hz, and the
+  authors place their noise within 10 dB above their own vacuum-only projection, so that measurement cannot separate the models.
+  The decisive comparison is device B of Bao et al.
 * **Mode crossings.** On a grid spanning the full ring (every grid mode is one physical comb mode; `mc_ring.py`), shifting
   the resonance of one mode by three linewidths changes the Raman-to-vacuum ratio by at most 0.3%; a shift of ten linewidths
   lowers the vacuum part by 46% and the ratio by 5% (`data/mc_ring_N2048.json`). Without a crossing the full-ring grid gives
   the same ratio as the shorter grid used elsewhere (5.1919). An earlier test on the shorter grid (`mc_test.py`) agrees.
 * **Comparison window and model choice.** Over 10 kHz to 1 MHz, where Bao et al. compare data and theory, the predicted total
   for device B is 5.7 to 8.2 times the vacuum-only model (`offsets.py`). Scaling the Lin-Agrawal response instead of
-  Hollenbeck-Cantrell to the same shock times changes the device-B result by at most 0.3% (`calib_la.py`).
+  Hollenbeck-Cantrell to the same shock times changes the device-B result by at most 0.34% (`calib_la.py`).
 * **Device A energy.** The stated energy of device A is about half of what its stated width implies with gamma = 2.7 /W/km.
   If the energy is the value in error, the prediction exceeds the data by 2.5 to 2.9 times (4.5 to 5.3 if the energy is right).
   Device C (Fig. 3d of Bao et al.) has bound co-propagating solitons and is not a diffusion test.
@@ -80,6 +85,7 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/absolute.py` | Absolute timing spectrum for stated device parameters (Jeong et al. 2020; Kwon et al. 2022 at 2.84 and 8.8 MHz) |
 | `code/lle_mc.py`, `code/lle_full_mc.py`, `code/mc_test.py`, `code/mc_edge.py`, `code/mc_ring.py` | Avoided-mode-crossing tests (one comb mode shifted; `mc_ring.py` on the full ring) |
 | `code/offsets.py`, `code/calib_la.py` | Prediction versus offset frequency; check with the Lin-Agrawal response |
+| `code/jeong_power.py` | Which loaded linewidths and detunings can hold a soliton in the resonator of Jeong et al. |
 | `code/predictions.py`, `code/extra.py`, `code/taueff.py`, `code/scaled.py`, `code/spectrum.py`, `code/dr_check.py`, `code/vac_check.py`, `code/gain_anchor.py` | Law vs exact, band contributions, grid, effective shock time, earlier scaled runs, spectra, shock-term check, vacuum check, gain anchor |
 | `code/fig1_v3.py` (Fig. 1), `code/figs_v2.py` (Figs. 2-5) | Figures (`figs_raman.py` holds the earlier Fig. 1) |
 | `data/` | Outputs (JSON) and run logs; `map_points.json` is written by the manuscript fill script and read by Fig. 5 |
@@ -105,6 +111,8 @@ python absolute.py kwon_dw2.84_k1.0 22 3 13.3 2.84 1.0 2.7 100 2.49   (also 2.84
 python mc_test.py 512 main; python mc_test.py 512 strong; python mc_edge.py
 python mc_ring.py 2048 none 1.0:-6 1.0:6 1.0:-20 -1.5:-6 2.5:-6   (full-ring grid; ~20 min per case)
 python offsets.py fig2a fig2b; python calib_la.py fig2b LA
+python jeong_power.py; python absolute.py jeong_k2.6 21.96 3 16.5 7.0 2.6 2.75 100,300,1000   (also 4.5 and 6.3 MHz;
+  PUMP_F2=3.799 python absolute.py jeong_k3.65_phys 21.96 3 16.5 7.0 3.65 2.75 100,300,1000 uses the physical pump)
 python fig1_v3.py ../figures/ ; python figs_v2.py ../figures/ fig2 fig3 fig4 fig5
 ```
 Single runs take minutes to about an hour on one core. Scripts read and write JSON in the working directory; before
