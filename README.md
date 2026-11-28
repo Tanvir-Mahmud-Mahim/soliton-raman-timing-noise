@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0 adds the absolute comparisons and the mode-crossing test)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
@@ -25,8 +25,15 @@ already shows. This repository contains all code, data, logs and figures behind 
 * **Measured devices.** For the silica wedge resonators of Bao et al. (Nat. Phys. 17, 462 (2021)), the full model
   (delayed Raman response included, shock time fixed to the measured values) predicts 4.5 to 7.4 times the
   diffusion of the vacuum-only model that was reported to fit the data (5.5 to 8.4 with the fiber calibration).
-* **Absolute data.** For the 22 GHz silica comb of Kwon et al. (Nat. Commun. 13, 381 (2022), -141 dBc/Hz at 100 kHz), the
-  prediction is -144.7 to -137.9 dBc/Hz for loaded linewidths 3.0 to 1.0 MHz (gamma = 2.7 /W/km assumed): within a few dB of the measurement.
+* **Absolute data.** Jeong et al. (Optica 7, 1108 (2020)) state the linewidth (1.2e7 rad/s), detuning (4.4e7 rad/s) and Kerr shift
+  per photon (1.6e-3 rad/s, which fixes gamma = 2.75 /W/km) of a 22 GHz silica wedge comb and measured 7.3e-40 s^2/Hz at 1 MHz
+  (detection floor 4e-40). With these parameters the vacuum-only model gives 7.8e-40 s^2/Hz and the full model 2.1e-39 to 2.8e-39
+  s^2/Hz (shock times 1.8 to 2.7 fs). That is 2.9 to 3.8 times the measurement. If the stated linewidth is the intrinsic one and the resonator was critically coupled (3.65 MHz), the full model is 1.2 to 1.5 times the measurement; with the detuning implied by the measured spectral width (16 MHz) it is 3.0 to 10 times. The vacuum-only model is within a factor of 1.7 of the measurement in all four readings. For Kwon et al. (Nat. Commun. 13, 381 (2022), -141 dBc/Hz at 100 kHz) the stated
+  detuning (16 MHz) does not match the stated dispersion and 350 fs width (2.8 or 8.8 MHz) and the loaded linewidth is not stated;
+  over these readings the vacuum-only model gives -153.6 to -145.8 dBc/Hz and the full model -150.8 to -137.9 dBc/Hz, so that
+  measurement cannot separate the models.
+* **Mode crossings.** Shifting the resonance of one comb mode by up to three linewidths changes the Raman-to-vacuum ratio by at most
+  1.1%; a shift of ten linewidths lowers the vacuum part by 66% and the ratio by 13% (`mc_test.py`).
 * **Silicon nitride.** Shock times 0.64-0.73 fs give G = 0.16-0.18; for the 19.6 GHz comb of Liu et al. (2020),
   R = 1.1-1.2, i.e. Raman noise roughly doubles the fundamental floor.
 * **Tests.** 21.9 GHz device: 5.2 times vacuum-only at 300 K, 2.1 at 77 K. At fixed detuning, lowering κ/2π from 8.4 to
@@ -60,9 +67,11 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/cc_check.py`, `code/mc_raman.py` | Independent checks (collective coordinates; stochastic LLE) |
 | `code/final_raman.py` | Device, temperature and loss-rate predictions, fiber calibration |
 | `code/calib.py`, `code/final_cal.py` | Predictions with the shock time fixed to measured values |
-| `code/kwon.py` | Absolute comparison with Kwon et al. (2022) |
+| `code/kwon.py` | Absolute comparison with Kwon et al. (2022), stated 16 MHz detuning |
+| `code/absolute.py` | Absolute timing spectrum for stated device parameters (Jeong et al. 2020; Kwon et al. 2022 at 2.84 and 8.8 MHz) |
+| `code/lle_mc.py`, `code/lle_full_mc.py`, `code/mc_test.py`, `code/mc_edge.py` | Avoided-mode-crossing test (one comb mode shifted) |
 | `code/predictions.py`, `code/extra.py`, `code/taueff.py`, `code/scaled.py`, `code/spectrum.py`, `code/dr_check.py`, `code/vac_check.py`, `code/gain_anchor.py` | Law vs exact, band contributions, grid, effective shock time, earlier scaled runs, spectra, shock-term check, vacuum check, gain anchor |
-| `code/figs_raman.py` (Fig. 1), `code/figs_v2.py` (Figs. 2-5) | Figures |
+| `code/fig1_v3.py` (Fig. 1), `code/figs_v2.py` (Figs. 2-5) | Figures (`figs_raman.py` holds the earlier Fig. 1) |
 | `data/` | Outputs (JSON) and run logs; `map_points.json` is written by the manuscript fill script and read by Fig. 5 |
 | `figures/` | Figures (PNG, PDF) |
 
@@ -78,7 +87,13 @@ python mc_raman.py 16 21 400 40 128 6 4e-4; python mc_raman.py 16 22 400 40 128 
 python final_raman.py devices; python final_raman.py temperature; python final_raman.py coupling
 python calib.py sim; python calib.py fig2a; python calib.py fig2b; python calib.py fig3d
 python final_cal.py temperature; python final_cal.py coupling; python kwon.py 1.0 1.55 2.1 3.0
-python figs_raman.py ../figures/ ; python figs_v2.py ../figures/ fig2 fig3 fig4 fig5
+python absolute.py jeong_stated 21.96 3 16.5 7.0 1.91 2.75 30,100,300,1000
+python absolute.py jeong_width 21.96 3 16.5 16.0 1.91 2.75 30,100,300,1000
+python absolute.py jeong_stated_crit 21.96 3 16.5 7.0 3.65 2.75 30,100,300,1000
+python absolute.py jeong_width_crit 21.96 3 16.5 16.0 3.65 2.75 30,100,300,1000
+python absolute.py kwon_dw2.84_k1.0 22 3 13.3 2.84 1.0 2.7 100 2.49   (also 2.84/2.1, 8.8/1.0, 8.8/2.1)
+python mc_test.py 512 main; python mc_test.py 512 strong; python mc_edge.py
+python fig1_v3.py ../figures/ ; python figs_v2.py ../figures/ fig2 fig3 fig4 fig5
 ```
 Single runs take minutes to about an hour on one core. Scripts read and write JSON in the working directory; before
 `figs_v2.py`, copy `data/validation.json` and `data/map_points.json` into `code/` (the first collects the check numbers
