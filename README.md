@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
@@ -82,7 +82,7 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/final_raman.py` | Device, temperature and loss-rate predictions, fiber calibration |
 | `code/calib.py`, `code/final_cal.py` | Predictions with the shock time fixed to measured values |
 | `code/kwon.py` | Absolute comparison with Kwon et al. (2022), stated 16 MHz detuning |
-| `code/absolute.py` | Absolute timing spectrum for stated device parameters (Jeong et al. 2020; Kwon et al. 2022 at 2.84 and 8.8 MHz) |
+| `code/absolute.py` | Absolute timing spectrum for stated device parameters (Jeong et al. 2020; Kwon et al. 2022 at 2.84 and 8.8 MHz); full model for the silicon nitride comb of Liu et al. 2020 (`data/abs_sin_liu.json`: 2.09 to 2.24 times the vacuum-only diffusion for shock times 0.64 to 0.73 fs, against 2.08 to 2.23 from the simple law) |
 | `code/lle_mc.py`, `code/lle_full_mc.py`, `code/mc_test.py`, `code/mc_edge.py`, `code/mc_ring.py` | Avoided-mode-crossing tests (one comb mode shifted; `mc_ring.py` on the full ring) |
 | `code/offsets.py`, `code/calib_la.py` | Prediction versus offset frequency; check with the Lin-Agrawal response |
 | `code/jeong_power.py` | Which loaded linewidths and detunings can hold a soliton in the resonator of Jeong et al. |
@@ -113,6 +113,7 @@ python mc_ring.py 2048 none 1.0:-6 1.0:6 1.0:-20 -1.5:-6 2.5:-6   (full-ring gri
 python offsets.py fig2a fig2b; python calib_la.py fig2b LA
 python jeong_power.py; python absolute.py jeong_k2.6 21.96 3 16.5 7.0 2.6 2.75 100,300,1000   (also 4.5 and 6.3 MHz;
   PUMP_F2=3.799 python absolute.py jeong_k3.65_phys 21.96 3 16.5 7.0 3.65 2.75 100,300,1000 uses the physical pump)
+python absolute.py sin_liu 19.6 2.32 63.3 120.5 18 1000 1,10,100 0.64,0.685,0.73   (silicon nitride; the ratio does not depend on gamma or ring length)
 python fig1_v3.py ../figures/ ; python figs_v2.py ../figures/ fig2 fig3 fig4 fig5
 ```
 Single runs take minutes to about an hour on one core. Scripts read and write JSON in the working directory; before
