@@ -1,0 +1,47 @@
+{
+ "beta2_ps2_per_km": 21.092720736963003,
+ "tau_s_fs": 147.48514589609726,
+ "St_meas_one_sided": 8.31428480813977e-37,
+ "rows": [
+  {
+   "kappa_MHz": 1.0,
+   "Delta": 32.0,
+   "vac_only_two_sided": 1.3661898509585018e-37,
+   "vac_only_one_sided": 2.7323797019170036e-37,
+   "total_one_sided_tau1.80": 1.615308842793895e-36,
+   "total_one_sided_tau2.49": 1.701637870756706e-36,
+   "total_one_sided_tau2.70": 1.7005799672793052e-36,
+   "meas_over_vaconly": 3.0428731417915933
+  },
+  {
+   "kappa_MHz": 1.55,
+   "Delta": 20.64516129032258,
+   "vac_only_two_sided": 8.709731823220646e-38,
+   "vac_only_one_sided": 1.7419463646441292e-37,
+   "total_one_sided_tau1.80": 8.540830637814927e-37,
+   "total_one_sided_tau2.49": 9.84309966690073e-37,
+   "total_one_sided_tau2.70": 1.0101403121523291e-36,
+   "meas_over_vaconly": 4.772985538988358
+  },
+  {
+   "kappa_MHz": 2.1,
+   "Delta": 15.238095238095237,
+   "vac_only_two_sided": 6.33465867996196e-38,
+   "vac_only_one_sided": 1.266931735992392e-37,
+   "total_one_sided_tau1.80": 5.238112474863544e-37,
+   "total_one_sided_tau2.49": 6.258163550258586e-37,
+   "total_one_sided_tau2.70": 6.504459511078452e-37,
+   "meas_over_vaconly": 6.562535748326773
+  },
+  {
+   "kappa_MHz": 3.0,
+   "Delta": 10.666666666666666,
+   "vac_only_two_sided": 4.3297572513588587e-38,
+   "vac_only_one_sided": 8.659514502717717e-38,
+   "total_one_sided_tau1.80": 2.887742392068258e-37,
+   "total_one_sided_tau2.49": 3.5109113724898323e-37,
+   "total_one_sided_tau2.70": 3.6786583810491733e-37,
+   "meas_over_vaconly": 9.601329041634378
+  }
+ ]
+}
