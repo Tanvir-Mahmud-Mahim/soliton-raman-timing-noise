@@ -16,10 +16,12 @@ gam = float(gkm)*1e-3; D1 = 2*np.pi*fc; D2 = 2*np.pi*float(D2k)*1e3; b2 = D2/(vg
 dw = 2*np.pi*float(dwM)*1e6; kap = 2*np.pi*float(kM)*1e6; f_list = [float(x)*1e3 for x in offs.split(",")]
 ts = np.sqrt(vg*b2/(2*dw)); tm = tauR_ssfs(ts, "HC")
 D = 2*dw/kap; S = np.sqrt(8*D)/(np.pi*0.85); st = np.sqrt(kap*TR/(b2*L))
+import os
+if os.environ.get('PUMP_F2'): S = np.sqrt(float(os.environ['PUMP_F2']))   # physical pump (normalized f^2) if given
 eps2 = 2*gam*L*HB*w0*st/(kap*TR)
 g_per_photon = gam*HB*w0*vg**2/L
 wns = tuple(2*2*np.pi*f/kap for f in f_list)
-out = dict(name=name, inputs=dict(fc_GHz=float(fcG), diameter_mm=float(dmm), D2_kHz=float(D2k), detuning_MHz=float(dwM),
+out = dict(pump_S=S, name=name, inputs=dict(fc_GHz=float(fcG), diameter_mm=float(dmm), D2_kHz=float(D2k), detuning_MHz=float(dwM),
            kappa_MHz=float(kM), gamma_per_W_km=float(gkm)), tau_s_fs=ts*1e15, FWHM_fs=1.7627*ts*1e15, Delta=D,
            dw_over_kappa=dw/kap, g_rad_per_s=g_per_photon, rows=[])
 s0 = SolitonFR(D, S, st, "HC", 0.0); r0 = raman_ratio(s0, st, "HC", 0.0, 300.0, omegas=wns)

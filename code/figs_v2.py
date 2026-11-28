@@ -99,10 +99,16 @@ def fig5():
     a.fill_between(x, PREF*0.64*x, PREF*0.73*x, color=C2, alpha=0.35, lw=0, label="silicon nitride (0.64 to 0.73 fs)")
     a.axhline(1, color=INK, lw=0.8, ls="--")
     for p_ in pts:
-        a.plot(p_["dk"], p_["R"], p_.get("mk", "o"), color=C1 if p_["mat"] == "silica" else C2, ms=5, mec=INK, mew=0.5)
-        off = {"A": (-4, 7), "B": (6, 3), "C": (5, -11), "22 GHz, stated": (-82, 5), "22 GHz, from width": (16, -27)}.get(p_["name"], (5, -10))
-        ap = dict(arrowstyle="-", color=INK2, lw=0.6) if p_["name"] == "22 GHz, from width" else None
-        a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=off, fontsize=7, arrowprops=ap)
+        col = C1 if p_["mat"] == "silica" else C2
+        if "dk2" in p_:      # a range (allowed loaded linewidths): line with end markers
+            a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], "-", color=INK2, lw=1.2)
+            a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], p_.get("mk", "s"), color="white", ms=4.5, mec=INK, mew=0.8)
+            a.annotate("22 GHz comb of Jeong et al.:\nloaded linewidths allowed\nby its pump power", (p_["dk"], p_["R"]), xytext=(0.56, 0.13), textcoords="data",
+                       fontsize=6.6, ha="left", va="bottom", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+            continue
+        a.plot(p_["dk"], p_["R"], p_.get("mk", "o"), color=col, ms=5, mec=INK, mew=0.5)
+        off = {"A": (-4, 7), "B": (6, 3), "C": (5, -11)}.get(p_["name"], (5, -10))
+        a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=off, fontsize=7)
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel(r"Detuning / linewidth  $\delta\omega/\kappa$")
     a.set_ylabel(r"Raman / vacuum noise  $R$ (300 K)"); a.legend(fontsize=7, loc="upper left")
     save(fig, "fig5_map")
