@@ -29,7 +29,7 @@ def check_overflow(fig, name):
 
 def _data_points(ax, r):
     """Display-space points of everything drawn as data: lines (densely sampled, padded by marker size),
-    scatter markers and bars. Shaded bands (fill_between) are not counted."""
+    scatter markers and bars. Shaded bands are checked separately (_bands)."""
     import numpy as np
     pts = []
     for ln in ax.lines:
@@ -49,28 +49,48 @@ def _data_points(ax, r):
         except Exception: pass
     return pts
 def fig_dpi(ax): return ax.figure.dpi
-def _hits(bb, pts, m=1.0):
+def _hits(bb, pts, m=2.8):
     import numpy as np
     for xy, pad, who in pts:
         if len(xy) and np.any((xy[:, 0] > bb.x0 - pad - m) & (xy[:, 0] < bb.x1 + pad + m) & (xy[:, 1] > bb.y0 - pad - m) & (xy[:, 1] < bb.y1 + pad + m)):
             return who
     return None
+def _bands(ax):
+    """Shaded regions (fill_between, axhspan/axvspan, filled polygons) as display-space paths."""
+    import matplotlib.collections as mcol, matplotlib.patches as mpatches
+    out = []
+    for co in ax.collections:
+        if not isinstance(co, mcol.PolyCollection) or not co.get_visible(): continue
+        tr = co.get_transform()
+        for p in co.get_paths(): out.append((tr.transform_path(p), f"band '{co.get_label()}'"))
+    for pa in ax.patches:
+        if isinstance(pa, (mpatches.Polygon, mpatches.Rectangle)) and pa.get_visible() and pa.get_alpha() is not None and pa.get_alpha() < 1:
+            out.append((pa.get_transform().transform_path(pa.get_path()), f"band '{pa.get_label()}'"))
+    return out
+def _band_hit(bb, bands, m=2.8):
+    import numpy as np
+    xs = np.linspace(bb.x0 - m, bb.x1 + m, 25); ys = np.linspace(bb.y0 - m, bb.y1 + m, 9)
+    g = np.array([(x, y) for x in xs for y in ys])
+    for p, who in bands:
+        if np.any(p.contains_points(g)): return who
+    return None
 def check_clash(fig):
     """Legends or in-plot labels that sit on top of plotted data, or labels that overlap each other."""
     fig.canvas.draw(); r = fig.canvas.get_renderer(); out = []
     for ax in fig.axes:
-        pts = _data_points(ax, r); boxes = []
+        sib = [o for o in fig.axes if np.allclose(o.get_position().bounds, ax.get_position().bounds)]   # twin axes share the plot area
+        pts = [p for o in sib for p in _data_points(o, r)]; bands = [b for o in sib for b in _bands(o)]; boxes = []
         lg = ax.get_legend()
         if lg is not None:
             lb = lg.get_window_extent(r)
-            w = _hits(lb, pts)
+            w = _hits(lb, pts) or _band_hit(lb, bands)
             if w: out.append(f"legend of '{ax.get_title(loc='left')}' covers {w}")
             boxes.append(("legend", lb))
         for t in ax.texts:
             if not t.get_text().strip(): continue
             import matplotlib.text as mtext
             tb = mtext.Text.get_window_extent(t, r)      # text box only (an annotation's arrow may touch its target)
-            w = _hits(tb, pts)
+            w = _hits(tb, pts) or _band_hit(tb, bands)
             if w: out.append(f"label '{t.get_text()[:28]}' covers {w}")
             for nm, b in boxes:
                 if tb.overlaps(b): out.append(f"label '{t.get_text()[:28]}' overlaps {nm}")
@@ -155,12 +175,17 @@ def fig5():
         if "dk2" in p_:      # a range (allowed loaded linewidths): line with end markers
             a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], "-", color=INK2, lw=1.2)
             a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], p_.get("mk", "s"), color="white", ms=4.5, mec=INK, mew=0.8)
-            a.annotate("22 GHz comb of Jeong et al.:\nloaded linewidths allowed\nby its pump power", (p_["dk"], p_["R"]), xytext=(0.56, 0.13), textcoords="data",
-                       fontsize=6.6, ha="left", va="bottom", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+            xm, ym = np.sqrt(p_["dk"]*p_["dk2"]), np.sqrt(p_["R"]*p_["R2"])      # middle of the range (log axes)
+            a.annotate("22 GHz comb of\nJeong et al.:\nlinewidths allowed\nby its pump power", (xm, ym), xytext=(1.75, 2.0), textcoords="data",
+                       fontsize=6.6, ha="right", va="bottom", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6, shrinkA=1, shrinkB=2))
             continue
         a.plot(p_["dk"], p_["R"], p_.get("mk", "o"), color=col, ms=5, mec=INK, mew=0.5)
-        off = {"A": (-4, 7), "B": (6, 3), "C": (5, -11)}.get(p_["name"], (5, -10))
-        a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=off, fontsize=7)
+        if p_["name"] in ("A", "B", "C"):      # B and C nearly overlap: short leader lines make the labels unambiguous
+            off = {"A": (-9, 11), "B": (8, 14), "C": (-3, -17)}[p_["name"]]
+            a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=off, fontsize=7, ha="center", va="center",
+                       arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5, shrinkA=1.5, shrinkB=3))
+        else:
+            a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=(5, -10), fontsize=7)
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel(r"Detuning / linewidth  $\delta\omega/\kappa$")
     a.set_ylabel(r"Raman / vacuum noise  $R$ (300 K)"); a.legend(fontsize=7, loc="upper left")
     save(fig, "fig5_map")

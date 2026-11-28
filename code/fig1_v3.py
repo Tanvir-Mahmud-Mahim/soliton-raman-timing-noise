@@ -21,7 +21,7 @@ TS = 131e-15        # soliton width of device A (Table 1), used in panels (b) an
 def panel_label(ax, s, x=-0.02, y=1.02):
     ax.text(x, y, s, transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="left")
 
-fig = plt.figure(figsize=(5.25, 3.95))
+fig = plt.figure(figsize=(5.25, 3.85))
 
 # ---------------- (a) device schematic ----------------
 a = fig.add_axes([0.0, 0.43, 0.54, 0.55]); a.set_aspect("equal"); a.axis("off")
@@ -72,13 +72,13 @@ nu = np.linspace(-6, 6, 600)                                   # THz, relative t
 spec = lambda c: 1/np.cosh(np.pi*TS*(nu - c)*1e12*2*np.pi/2)**2   # |A(Omega)|^2 of a sech soliton
 shift, kick = -0.9, 0.55                                       # exaggerated for visibility
 b1.axvline(0, color=INK2, lw=0.8, ls=":")
-b1.text(0.15, 1.13, "pump", color=INK2, fontsize=6.5, va="top")
+b1.text(0.15, 1.17, "pump", color=INK2, fontsize=6.5, va="center")
 b1.fill_between(nu, 0, spec(shift), color=C1, alpha=0.25, lw=0)
 b1.plot(nu, spec(shift), color=C1, lw=1.3)
 b1.plot(nu, spec(shift + kick), color=C3, lw=1.0, ls="--")
 b1.plot(nu, spec(shift - kick), color=C3, lw=1.0, ls="--")
-b1.annotate("", xy=(shift, 1.10), xytext=(0, 1.10), arrowprops=dict(arrowstyle="-|>", color=C4, lw=1.0, mutation_scale=7))
-b1.text(-5.9, 1.0, "steady\nred shift", color=C4, fontsize=6.5, va="center")
+b1.annotate("", xy=(shift - 0.15, 1.17), xytext=(0, 1.17), arrowprops=dict(arrowstyle="-|>", color=C4, lw=1.0, mutation_scale=7, shrinkA=0, shrinkB=0))
+b1.text(shift - 0.35, 1.17, "steady red shift", color=C4, fontsize=6.5, va="center", ha="right")
 b1.annotate("", xy=(shift - kick, 0.55), xytext=(shift + kick, 0.55), arrowprops=dict(arrowstyle="<|-|>", color=C3, lw=1.0, mutation_scale=6))
 b1.text(2.0, 0.62, "random\nkicks\n(dashed)", color=C3, fontsize=6.5, va="center")
 b1.set_xlim(-6, 6); b1.set_ylim(0, 1.3); b1.set_yticks([])
@@ -99,18 +99,24 @@ for s_ in ("top", "right", "left"): b2.spines[s_].set_visible(False)
 b2.text(0.0, 1.06, "arrival time wanders (random walk)", transform=b2.transAxes, fontsize=6.5, color=INK, va="bottom")
 
 # ---------------- (c) Raman noise spectrum of silica ----------------
-c = fig.add_axes([0.125, 0.085, 0.845, 0.27])
+c = fig.add_axes([0.125, 0.085, 0.76, 0.27])
 nuc = np.linspace(0.02e12, 16e12, 800); Om = 2*np.pi*nuc
 ih = fR_cal("HC")*imh("HC", Om)
+# the shaded weight goes on its own (right, linear) axis drawn underneath; the noise curves on a log axis on top,
+# so that the 77 K and 0 K curves, which differ by about 2x where the weight peaks, can be told apart
+cw = c.twinx(); c.set_zorder(cw.get_zorder() + 1); c.patch.set_visible(False)
+w = Om**4/np.sinh(np.pi*Om*TS/2)**2; w = w/w.max()
+hw = cw.fill_between(nuc/1e12, 0, w, color=C1, alpha=0.15, lw=0, label="weight for a 131 fs soliton\n(Eq. (3), right axis)")
+cw.set_ylim(0, 1.05); cw.set_yticks([0, 0.5, 1]); cw.tick_params(labelsize=6.5, pad=1, colors=C1); cw.grid(False)
+cw.set_ylabel("weight (peak = 1)", color=C1, fontsize=6.8, labelpad=2)
+hs = []
 for T, col, ls in ((300, C3, "-"), (77, C4, "--"), (0, INK2, ":")):
     nth = 1/np.expm1(HB*Om/(KB*T)) if T > 0 else 0*Om
-    c.plot(nuc/1e12, ih*(nth + 0.5), color=col, ls=ls, label=f"Raman noise, {T} K")
-w = Om**4/np.sinh(np.pi*Om*TS/2)**2; w = w/w.max()
-c.fill_between(nuc/1e12, 0, w, color=C1, alpha=0.15, lw=0, label="frequencies that move a 131 fs soliton\n(weight in Eq. (3), peak set to 1)")
-c.set_xlim(0, 16); c.set_ylim(0, 1.6); c.grid(True)
+    hs += c.plot(nuc/1e12, ih*(nth + 0.5), color=col, ls=ls, label=f"Raman noise, {T} K")
+c.set_yscale("log"); c.set_xlim(0, 16); c.set_ylim(2e-3, 40); c.grid(True)
 c.set_xlabel("vibration frequency of the glass (THz)", labelpad=1); c.set_ylabel("Raman noise $\\Phi$\n(vacuum units)")
-c.legend(loc="upper right", fontsize=6.6, ncol=2, columnspacing=1.0, handlelength=1.8)
-c.text(-0.11, 1.04, "(c)", transform=c.transAxes, fontsize=8.5, fontweight="bold", va="bottom")
+c.legend(hs + [hw], [h.get_label() for h in hs + [hw]], loc="upper right", fontsize=6.6, ncol=2, columnspacing=1.0, handlelength=1.8)
+c.text(-0.13, 1.04, "(c)", transform=c.transAxes, fontsize=8.5, fontweight="bold", va="bottom")
 from figs_v2 import check_overflow
 check_overflow(fig, "fig1_concept")
 fig.savefig(OUT + "fig1_concept.pdf"); fig.savefig(OUT + "fig1_concept.png")
