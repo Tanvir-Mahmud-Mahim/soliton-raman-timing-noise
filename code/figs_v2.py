@@ -45,7 +45,7 @@ def fig3():
     a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE, vacuum")
     a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE, Raman")
     ex = [d[f"{m}_300K"] for d in p.values() for m in ("HC", "LA")]; lw = [d["dw_over_kappa"]*d[f"G_{m}_300K"] for d in p.values() for m in ("HC", "LA")]
-    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3) (ratio)")
+    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3) (ratio, HC and LA)")
     lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(lim)
     a.set_xlabel("exact linear theory"); a.set_ylabel("independent method"); a.legend(fontsize=6.3, loc="upper left"); lab(a, "(a)")
     a = ax[1]; w = np.array(sp["w_over_kappa"])
@@ -65,12 +65,12 @@ def fig4():
         a.bar(x - 1.5*wd + j*wd, [cal[n]["rows"][j]["300K"]["total_over_vac0"] for n in names], wd, color=col, label=lbl)
     a.bar(x + 1.5*wd, [fd[n]["HC_300K"]["total_over_vac0"] for n in names], wd, color=C2, label="fiber")
     a.axhline(1, color=INK, lw=1, ls="--", label="vacuum-only model")
-    a.set_xticks(x); a.set_xticklabels(["sim.\nset", "21.9\n(2a)", "9.4\n(2b)", "9.4\n(3d)"], fontsize=6.5)
-    a.set_xlabel("device FSR (GHz) / figure of Ref.", fontsize=7); a.set_ylabel("predicted diffusion / vacuum-only")
+    a.set_xticks(x); a.set_xticklabels(["S", "A", "B", "C"])
+    a.set_xlabel("device (Table 1)"); a.set_ylabel("predicted diffusion / vacuum-only")
     a.set_ylim(0, 12.5); a.legend(fontsize=6, loc="upper left", ncol=2, columnspacing=0.6, handlelength=1.2); lab(a, "(a) 300 K")
     a = ax[1]
     a.plot(t["T"], t["total_over_vac0"], "o-", color=C3, ms=3); a.axhline(1, color=INK, lw=1, ls="--")
-    a.set_xlabel("Temperature (K)"); a.set_ylabel("diffusion / vacuum-only"); a.set_ylim(0, None); lab(a, "(b) 21.9 GHz device")
+    a.set_xlabel("Temperature (K)"); a.set_ylabel("diffusion / vacuum-only"); a.set_ylim(0, None); lab(a, "(b) device A")
     a = ax[2]; rows = c["rows"]; k = np.array([r["kappa_MHz"] for r in rows])
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
@@ -86,7 +86,7 @@ def fig5():
     a.axhline(1, color=INK, lw=0.8, ls="--")
     for p_ in pts:
         a.plot(p_["dk"], p_["R"], p_.get("mk", "o"), color=C1 if p_["mat"] == "silica" else C2, ms=5, mec=INK, mew=0.5)
-        off = {"21.9 GHz": (-46, 2), "9.4 GHz (2b)": (6, 2), "9.4 GHz (3d)": (6, -10), "Kwon, 1 MHz": (-36, 8)}.get(p_["name"], (5, -10))
+        off = {"A": (-10, 4), "B": (-4, 6), "C": (4, -10), "22 GHz, 1 MHz": (-50, 8), "22 GHz, 3 MHz": (6, -10)}.get(p_["name"], (5, -10))
         a.annotate(p_["name"], (p_["dk"], p_["R"]), textcoords="offset points", xytext=off, fontsize=6.3)
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel(r"Detuning / linewidth  $\delta\omega/\kappa$")
     a.set_ylabel(r"Raman / vacuum noise  $R$ (300 K)"); a.legend(fontsize=6.5, loc="upper left")

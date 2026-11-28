@@ -26,10 +26,10 @@ def fig1():
     a.text(0, 1.22, "soliton pulse", ha="center", color=C1)
     a.plot([-1.6, 1.6], [-1.12, -1.12], color=INK2, lw=2); a.text(1.55, -1.32, "bus waveguide", ha="right", color=INK2)
     a.add_patch(FancyArrowPatch((-0.2, -1.55), (-0.2, -1.05), arrowstyle="-|>", mutation_scale=10, color=C2))
-    a.text(-0.25, -1.75, "vacuum noise in through loss\n(rate $\\propto\\kappa$)", ha="center", va="top", color=C2, fontsize=7)
+    a.text(-0.25, -1.75, "vacuum noise enters\nthrough the loss (rate $\\propto\\kappa$)", ha="center", va="top", color=C2, fontsize=7)
     for (x, y) in ((0.62, 0.62), (0.82, 0.38), (0.38, 0.80)):
         a.add_patch(Circle((x*1.0, y*1.0), 0.05, color=C3))
-    a.text(0.0, -0.15, "thermal vibrations\nof the glass\n(Raman noise)", ha="center", va="center", color=C3, fontsize=7)
+    a.text(0.0, -0.15, "thermal and zero-point\nvibrations of the glass\n(Raman noise)", ha="center", va="center", color=C3, fontsize=7)
     a.set_xlim(-1.7, 1.7); a.set_ylim(-2.3, 1.45)
     a.text(-1.7, 1.38, "(a)", fontsize=8, fontweight="bold")
     b = fig.add_axes([0.47, 0.17, 0.5, 0.75])
