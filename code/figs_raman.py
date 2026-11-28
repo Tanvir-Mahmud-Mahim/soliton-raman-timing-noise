@@ -12,13 +12,13 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecol
                      "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                      "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5,
                      "lines.linewidth": 1.5, "legend.frameon": False, "savefig.dpi": 300, "pdf.fonttype": 42, "ps.fonttype": 42})
-W1, W2 = 3.35, 6.9
+W1, W2 = 3.35, 5.25
 OUT = sys.argv[1] if len(sys.argv) > 1 else "../figures/"
 def save(fig, name):
     fig.tight_layout(); fig.savefig(OUT + name + ".pdf"); fig.savefig(OUT + name + ".png"); plt.close(fig)
 
 def fig1():
-    fig = plt.figure(figsize=(W2, 2.6))
+    fig = plt.figure(figsize=(W2, 2.45))
     a = fig.add_axes([0.01, 0.05, 0.36, 0.9]); a.set_aspect("equal"); a.axis("off")
     a.add_patch(Circle((0, 0), 1.0, fill=False, lw=6, color="#cfd8e3"))
     th = np.linspace(-0.35, 0.35, 60)
@@ -53,12 +53,12 @@ def fig2():
             if m == "BW" and T != "300": continue
             a.plot(ts, g[m][T], color=c, ls=ls, lw=1.3, label=f"{m}, {T} K")
     a.set_xlabel(r"Soliton width $\tau_s$ (fs)"); a.set_ylabel(r"Raman factor $G$")
-    a.set_ylim(0, 1.45); a.legend(fontsize=6.3, ncol=3, loc="upper center", columnspacing=0.8, handlelength=1.6)
+    a.set_ylim(0, 1.45); a.legend(fontsize=7, ncol=3, loc="upper center", columnspacing=0.8, handlelength=1.6)
     save(fig, "fig2_G")
 
 def fig3():
     v = json.load(open("validation.json")); ex = json.load(open("extra.json")); p = json.load(open("predictions.json"))
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.6))
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.45))
     a = ax[0]
     cc = v["check1_collective_coordinate"]
     xe = [cc[k]["exact"] for k in ("D6", "D16", "D30.5", "D30.5_HC")]; yc = [cc[k]["cc"] for k in ("D6", "D16", "D30.5", "D30.5_HC")]
@@ -76,7 +76,7 @@ def fig3():
     lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8)
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(lim)
     a.set_xlabel("exact linear theory"); a.set_ylabel("independent method")
-    a.legend(fontsize=6.3, loc="upper left"); a.set_title("(a)", loc="left", fontsize=8, fontweight="bold")
+    a.legend(fontsize=7, loc="upper left"); a.set_title("(a)", loc="left", fontsize=8, fontweight="bold")
     a = ax[1]
     o = json.load(open("spectrum.json")); w = np.array(o["w_over_kappa"])
     a.loglog(w, o["vac_noRaman"], color=INK2, ls=":", label="vacuum-only model")
@@ -84,7 +84,7 @@ def fig3():
     a.loglog(w, o["raman300"], color=C3, label="Raman noise, 300 K")
     a.loglog(w, o["raman0"], color=C4, ls="--", label="Raman noise, 0 K")
     a.set_xlabel(r"Offset frequency $\omega/\kappa$"); a.set_ylabel(r"$\omega^2 S_t$ (vacuum units)")
-    a.legend(fontsize=6.3, loc="lower left")
+    a.legend(fontsize=7, loc="lower left")
     a.set_title("(b)", loc="left", fontsize=8, fontweight="bold")
     save(fig, "fig3_validation")
 
@@ -96,8 +96,8 @@ def fig4():
     a.bar(x - 0.18, [p[n]["HC_300K"]["total_over_vac0"] for n in names], 0.36, color=C1, label="HC")
     a.bar(x + 0.18, [p[n]["LA_300K"]["total_over_vac0"] for n in names], 0.36, color=C2, label="LA")
     a.axhline(1, color=INK, lw=1, ls="--", label="vacuum-only model")
-    a.set_xticks(x); a.set_xticklabels(["sim.\nset", "21.9\n(2a)", "9.4\n(2b)", "9.4\n(3d)"], fontsize=6.5); a.set_xlabel("device FSR (GHz) / figure of Ref.", fontsize=7)
-    a.set_ylabel("predicted diffusion / vacuum-only"); a.set_ylim(0, 12.5); a.legend(fontsize=6.3, loc="upper left", ncol=1, handlelength=1.5)
+    a.set_xticks(x); a.set_xticklabels(["sim.\nset", "21.9\n(2a)", "9.4\n(2b)", "9.4\n(3d)"], fontsize=7); a.set_xlabel("device FSR (GHz) / figure of Ref.", fontsize=7)
+    a.set_ylabel("predicted diffusion / vacuum-only"); a.set_ylim(0, 12.5); a.legend(fontsize=7, loc="upper left", ncol=1, handlelength=1.5)
     a.set_title("(a) 300 K", loc="left", fontsize=8, fontweight="bold")
     a = ax[1]
     a.plot(t["T"], t["total_over_vac0"], "o-", color=C3, ms=3)
@@ -110,7 +110,7 @@ def fig4():
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only")
     a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
     a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)")
-    a.legend(fontsize=6.5); a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
+    a.legend(fontsize=7); a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
     a.set_title("(c) fixed detuning", loc="left", fontsize=8, fontweight="bold")
     save(fig, "fig4_predictions")
 
