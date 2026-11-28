@@ -3,6 +3,9 @@
 Code and data for **"The Raman self-frequency shift predicts a thermal timing noise in soliton microcombs"**
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623373.svg)](https://doi.org/10.5281/zenodo.24623373)
+Archived release v1.0.0: https://doi.org/10.5281/zenodo.24623373
+
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
 its thermal and zero-point vibrations kick the soliton through the Raman response. By the
