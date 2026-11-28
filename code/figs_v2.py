@@ -102,7 +102,7 @@ def lab(a, s): a.set_title(s, loc="left", fontsize=8, fontweight="bold")
 
 def fig2():
     d = json.load(open("ssfs.json")); ts = np.array(d["tau_s_fs"])
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.25))
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.1))
     a = ax[0]
     a.axhspan(1.8, 2.7, color=C3, alpha=0.18, lw=0, label="measured, silica resonators")
     for y, t in ((1.8, "1.8 fs [Yi 2016]"), (2.49, "2.49 fs [Yi 2017]"), (2.7, "2.7 fs [Yang 2021]")):
@@ -110,7 +110,7 @@ def fig2():
     a.plot(ts, d["HC"]["tauR"], color=C1, label="HC (fiber calibration)")
     a.plot(ts, d["LA"]["tauR"], color=C2, label="LA (fiber calibration)")
     a.set_xlabel(r"Soliton width $\tau_s$ (fs)"); a.set_ylabel(r"Shock time $\tau_R$ (fs)"); a.set_ylim(0, 4.6)
-    a.legend(fontsize=7, loc="lower right"); lab(a, "(a)")
+    a.legend(fontsize=6.6, loc="lower right", labelspacing=0.25, borderaxespad=0.3); lab(a, "(a)")
     a = ax[1]
     a.axhspan(PREF*1.8, PREF*2.7, color=C3, alpha=0.18, lw=0, label=r"measured $\tau_R$")
     for m, c in (("HC", C1), ("LA", C2)):
@@ -122,7 +122,7 @@ def fig2():
 
 def fig3():
     v = json.load(open("validation.json")); p = json.load(open("predictions.json")); sp = json.load(open("final_cal_temperature.json"))["spectrum"]
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.25))
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.1))
     a = ax[0]
     cc = {k: x for k, x in v["check1_collective_coordinate"].items() if isinstance(x, dict)}
     a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates")
@@ -144,7 +144,7 @@ def fig3():
 def fig4():
     fd = json.load(open("final_devices.json")); t = json.load(open("final_cal_temperature.json")); c = json.load(open("final_cal_coupling.json"))
     names = ["sim", "fig2a", "fig2b", "fig3d"]; cal = {n: json.load(open(f"calib_{n}.json")) for n in names}
-    fig = plt.figure(figsize=(W2, 3.35)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
+    fig = plt.figure(figsize=(W2, 3.2)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
     ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
     a = ax[0]; x = np.arange(4); wd = 0.16
     for j, (lbl, col) in enumerate((("shock time 1.8 fs", C3), ("2.49 fs", C1), ("2.7 fs", C4))):
@@ -161,7 +161,7 @@ def fig4():
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
     a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
-    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.03, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
+    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.015, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
     save(fig, "fig4_predictions")
 
 def fig5():
