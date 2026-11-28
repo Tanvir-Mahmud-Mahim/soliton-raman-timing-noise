@@ -1,0 +1,17 @@
+HC tau_s=118 fs: tau_R^SSFS=3.57 fs, G300=0.908, (32/5)kT tauR/hbar=0.899, ratio=1.0104; G77/classical77=1.150
+HC tau_s=131 fs: tau_R^SSFS=3.61 fs, G300=0.914, (32/5)kT tauR/hbar=0.906, ratio=1.0086; G77/classical77=1.125
+HC tau_s=175 fs: tau_R^SSFS=3.60 fs, G300=0.911, (32/5)kT tauR/hbar=0.906, ratio=1.0051; G77/classical77=1.075
+HC tau_s=200 fs: tau_R^SSFS=3.57 fs, G300=0.900, (32/5)kT tauR/hbar=0.897, ratio=1.0040; G77/classical77=1.059
+HC tau_s=230 fs: tau_R^SSFS=3.51 fs, G300=0.885, (32/5)kT tauR/hbar=0.882, ratio=1.0031; G77/classical77=1.046
+HC tau_s=245 fs: tau_R^SSFS=3.48 fs, G300=0.877, (32/5)kT tauR/hbar=0.875, ratio=1.0027; G77/classical77=1.041
+HC tau_s=250 fs: tau_R^SSFS=3.47 fs, G300=0.875, (32/5)kT tauR/hbar=0.872, ratio=1.0026; G77/classical77=1.039
+LA tau_s=118 fs: tau_R^SSFS=3.63 fs, G300=0.922, (32/5)kT tauR/hbar=0.912, ratio=1.0106; G77/classical77=1.153
+LA tau_s=131 fs: tau_R^SSFS=3.64 fs, G300=0.923, (32/5)kT tauR/hbar=0.915, ratio=1.0088; G77/classical77=1.128
+LA tau_s=175 fs: tau_R^SSFS=3.55 fs, G300=0.896, (32/5)kT tauR/hbar=0.891, ratio=1.0053; G77/classical77=1.079
+LA tau_s=200 fs: tau_R^SSFS=3.44 fs, G300=0.869, (32/5)kT tauR/hbar=0.865, ratio=1.0042; G77/classical77=1.063
+LA tau_s=230 fs: tau_R^SSFS=3.30 fs, G300=0.831, (32/5)kT tauR/hbar=0.829, ratio=1.0033; G77/classical77=1.049
+LA tau_s=245 fs: tau_R^SSFS=3.22 fs, G300=0.812, (32/5)kT tauR/hbar=0.810, ratio=1.0029; G77/classical77=1.044
+LA tau_s=250 fs: tau_R^SSFS=3.20 fs, G300=0.806, (32/5)kT tauR/hbar=0.804, ratio=1.0028; G77/classical77=1.043
+fig2b {"tauR_meas_fs": 1.8, "scale": 0.5171490605675253, "fR": 0.11307949933333852, "gold": 1.3568843434388474e-10, "300K": {"raman_over_vac": 5.01348777651282, "vac_over_vac0": 0.9553415056839241, "total_over_vac0": 5.7449344668256295}, "77K": {"raman_over_vac": 1.3369924704783982, "vac_over_vac0": 0.9553415056839241, "total_over_vac0": 2.2326259055188262}, "0K": {"raman_over_vac": 0.4162525106830856, 
+fig2b {"tauR_meas_fs": 2.4899999999999998, "scale": 0.7153895337850765, "fR": 0.1564266407444516, "gold": 1.296941277426106e-10, "300K": {"raman_over_vac": 6.708384241090386, "vac_over_vac0": 0.9195157006122749, "total_over_vac0": 7.087980336034845}, "77K": {"raman_over_vac": 1.7884536584715176, "vac_over_vac0": 0.9195157006122749, "total_over_vac0": 2.5640269193942986}, "0K": {"raman_over_vac": 0.55468
+fig2b {"tauR_meas_fs": 2.7, "scale": 0.775723590851288, "fR": 0.16961924900000777, "gold": 1.3193286578142498e-10, "300K": {"raman_over_vac": 7.189529311203238, "vac_over_vac0": 0.9073511677923765, "total_over_vac0": 7.430778984190154}, "77K": {"raman_over_vac": 1.9165259368280008, "vac_over_vac0": 0.9073511677923765, "total_over_vac0": 2.6463132146776416}, "0K": {"raman_over_vac": 0.5935951828213766, "
