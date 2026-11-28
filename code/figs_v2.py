@@ -11,13 +11,26 @@ W2 = 5.25
 OUT = sys.argv[1] if len(sys.argv) > 1 else "../figures/"
 HB, KB = 1.054571817e-34, 1.380649e-23
 PREF = 32/5*KB*300/HB*1e-15            # per fs
+def check_overflow(fig, name):
+    """Report any legend that sticks out of its axes and any text that sticks out of the figure."""
+    fig.canvas.draw(); r = fig.canvas.get_renderer(); fb = fig.bbox; bad = []
+    for ax in fig.axes:
+        lg = ax.get_legend(); ab = ax.get_window_extent(r)
+        if lg is not None:
+            lb = lg.get_window_extent(r)
+            if lb.x0 < ab.x0 - 0.5 or lb.x1 > ab.x1 + 0.5 or lb.y0 < ab.y0 - 0.5 or lb.y1 > ab.y1 + 0.5: bad.append(f"legend of {ax.get_title(loc='left')}")
+        for t in ax.texts + [ax.xaxis.label, ax.yaxis.label, ax.title, ax._left_title]:
+            if t.get_text():
+                tb = t.get_window_extent(r)
+                if tb.x0 < fb.x0 - 0.5 or tb.x1 > fb.x1 + 0.5 or tb.y0 < fb.y0 - 0.5 or tb.y1 > fb.y1 + 0.5: bad.append(f"text '{t.get_text()[:25]}'")
+    print(name, "overflow:", bad if bad else "none")
 def save(fig, name):
-    fig.tight_layout(); fig.savefig(OUT + name + ".pdf"); fig.savefig(OUT + name + ".png"); plt.close(fig)
+    fig.tight_layout(); check_overflow(fig, name); fig.savefig(OUT + name + ".pdf"); fig.savefig(OUT + name + ".png"); plt.close(fig)
 def lab(a, s): a.set_title(s, loc="left", fontsize=8, fontweight="bold")
 
 def fig2():
     d = json.load(open("ssfs.json")); ts = np.array(d["tau_s_fs"])
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.45))
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.25))
     a = ax[0]
     a.axhspan(1.8, 2.7, color=C3, alpha=0.18, lw=0, label="measured, silica resonators")
     for y, t in ((1.8, "1.8 fs [Yi 2016]"), (2.49, "2.49 fs [Yi 2017]"), (2.7, "2.7 fs [Yang 2021]")):
@@ -27,17 +40,17 @@ def fig2():
     a.set_xlabel(r"Soliton width $\tau_s$ (fs)"); a.set_ylabel(r"Shock time $\tau_R$ (fs)"); a.set_ylim(0, 4.6)
     a.legend(fontsize=7, loc="lower right"); lab(a, "(a)")
     a = ax[1]
-    a.axhspan(PREF*1.8, PREF*2.7, color=C3, alpha=0.18, lw=0, label="measured shock times")
+    a.axhspan(PREF*1.8, PREF*2.7, color=C3, alpha=0.18, lw=0, label=r"measured $\tau_R$")
     for m, c in (("HC", C1), ("LA", C2)):
         a.plot(ts, d[m]["G300"], color=c, label=f"{m}, Eq. (3)")
         a.plot(ts[::3], np.array(d[m]["G300_classical"])[::3], "o", color=c, ms=3, label=f"{m}, Eq. (4)")
     a.set_xlabel(r"Soliton width $\tau_s$ (fs)"); a.set_ylabel(r"$G$ at 300 K"); a.set_ylim(0, 1.15)
-    a.legend(fontsize=6.5, loc="lower left", ncol=2, columnspacing=0.8, handlelength=1.4); lab(a, "(b)")
+    a.legend(fontsize=6.5, loc="lower left", ncol=2, columnspacing=0.6, handlelength=1.2, handletextpad=0.4); lab(a, "(b)")
     save(fig, "fig2_fdt")
 
 def fig3():
     v = json.load(open("validation.json")); p = json.load(open("predictions.json")); sp = json.load(open("final_cal_temperature.json"))["spectrum"]
-    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.45))
+    fig, ax = plt.subplots(1, 2, figsize=(W2, 2.25))
     a = ax[0]
     cc = {k: x for k, x in v["check1_collective_coordinate"].items() if isinstance(x, dict)}
     a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates (ratio)")
@@ -59,7 +72,7 @@ def fig3():
 def fig4():
     fd = json.load(open("final_devices.json")); t = json.load(open("final_cal_temperature.json")); c = json.load(open("final_cal_coupling.json"))
     names = ["sim", "fig2a", "fig2b", "fig3d"]; cal = {n: json.load(open(f"calib_{n}.json")) for n in names}
-    fig = plt.figure(figsize=(W2, 4.3)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
+    fig = plt.figure(figsize=(W2, 3.55)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
     ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
     a = ax[0]; x = np.arange(4); wd = 0.16
     for j, (lbl, col) in enumerate((("shock time 1.8 fs", C3), ("2.49 fs", C1), ("2.7 fs", C4))):
@@ -67,7 +80,7 @@ def fig4():
     a.bar(x + 1.5*wd, [fd[n]["HC_300K"]["total_over_vac0"] for n in names], wd, color=C2, label="fiber calibration")
     a.axhline(1, color=INK, lw=1, ls="--", label="vacuum-only model")
     a.set_xticks(x); a.set_xticklabels(["S (simulation set)", "A (21.9 GHz)", "B (9.4 GHz)", "C (9.4 GHz)"])
-    a.set_xlabel("device (Table 1)"); a.set_ylabel("predicted diffusion / vacuum-only")
+    a.set_xlabel("device (Table 1)"); a.set_ylabel("diffusion / vacuum-only")
     a.set_ylim(0, 10.5); a.legend(fontsize=6.5, loc="upper left", ncol=5, columnspacing=0.6, handlelength=1.0, handletextpad=0.4); lab(a, "(a) 300 K")
     a = ax[1]
     a.plot(t["T"], t["total_over_vac0"], "o-", color=C3, ms=3); a.axhline(1, color=INK, lw=1, ls="--")
@@ -81,7 +94,7 @@ def fig4():
 
 def fig5():
     pts = json.load(open("map_points.json"))
-    fig, a = plt.subplots(figsize=(4.2, 2.9)); x = np.logspace(-0.3, 1.6, 100)
+    fig, a = plt.subplots(figsize=(4.2, 2.6)); x = np.logspace(-0.3, 1.6, 100)
     a.fill_between(x, PREF*1.8*x, PREF*2.7*x, color=C1, alpha=0.25, lw=0, label="silica resonators (1.8 to 2.7 fs)")
     a.fill_between(x, PREF*0.64*x, PREF*0.73*x, color=C2, alpha=0.35, lw=0, label="silicon nitride (0.64 to 0.73 fs)")
     a.axhline(1, color=INK, lw=0.8, ls="--")

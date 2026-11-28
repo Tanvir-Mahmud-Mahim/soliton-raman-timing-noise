@@ -21,7 +21,7 @@ TS = 131e-15        # soliton width of device A (Table 1), used in panels (b) an
 def panel_label(ax, s, x=-0.02, y=1.02):
     ax.text(x, y, s, transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="left")
 
-fig = plt.figure(figsize=(5.25, 4.55))
+fig = plt.figure(figsize=(5.25, 3.95))
 
 # ---------------- (a) device schematic ----------------
 a = fig.add_axes([0.0, 0.43, 0.54, 0.55]); a.set_aspect("equal"); a.axis("off")
@@ -80,7 +80,7 @@ b1.plot(nu, spec(shift - kick), color=C3, lw=1.0, ls="--")
 b1.annotate("", xy=(shift, 1.10), xytext=(0, 1.10), arrowprops=dict(arrowstyle="-|>", color=C4, lw=1.0, mutation_scale=7))
 b1.text(-5.9, 1.0, "steady\nred shift", color=C4, fontsize=6.5, va="center")
 b1.annotate("", xy=(shift - kick, 0.55), xytext=(shift + kick, 0.55), arrowprops=dict(arrowstyle="<|-|>", color=C3, lw=1.0, mutation_scale=6))
-b1.text(1.6, 0.62, "random\nkicks\n(dashed)", color=C3, fontsize=6.5, va="center")
+b1.text(2.0, 0.62, "random\nkicks\n(dashed)", color=C3, fontsize=6.5, va="center")
 b1.set_xlim(-6, 6); b1.set_ylim(0, 1.3); b1.set_yticks([])
 b1.set_xlabel("optical frequency (THz from pump)", fontsize=6.8, labelpad=1); b1.tick_params(labelsize=6.5, pad=1)
 for s_ in ("top", "right", "left"): b1.spines[s_].set_visible(False)
@@ -111,5 +111,7 @@ c.set_xlim(0, 16); c.set_ylim(0, 1.6); c.grid(True)
 c.set_xlabel("vibration frequency of the glass (THz)", labelpad=1); c.set_ylabel("Raman noise $\\Phi$\n(vacuum units)")
 c.legend(loc="upper right", fontsize=6.6, ncol=2, columnspacing=1.0, handlelength=1.8)
 c.text(-0.11, 1.04, "(c)", transform=c.transAxes, fontsize=8.5, fontweight="bold", va="bottom")
+from figs_v2 import check_overflow
+check_overflow(fig, "fig1_concept")
 fig.savefig(OUT + "fig1_concept.pdf"); fig.savefig(OUT + "fig1_concept.png")
 print("saved")
