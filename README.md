@@ -1,6 +1,6 @@
 # soliton-raman-timing-noise
 
-Code and data for **"The Raman self-frequency shift predicts a thermal timing noise in soliton microcombs"**
+Code and data for **"The Raman self-frequency shift predicts thermal timing noise in soliton microcombs"**
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623373.svg)](https://doi.org/10.5281/zenodo.24623373)

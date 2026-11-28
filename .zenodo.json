@@ -1,5 +1,5 @@
 {
-  "title": "soliton-raman-timing-noise: code and data for \"The Raman self-frequency shift predicts a thermal timing noise in soliton microcombs\"",
+  "title": "soliton-raman-timing-noise: code and data for \"The Raman self-frequency shift predicts thermal timing noise in soliton microcombs\"",
   "upload_type": "software",
   "description": "Code, data, run logs and figures for a theory paper showing that thermal and zero-point Raman (phonon) noise of the resonator glass adds to the vacuum noise that makes soliton microcombs diffuse in time. By the fluctuation-dissipation theorem the Raman noise is fixed by the measured Raman self-frequency shift: at room temperature the Raman-to-vacuum ratio is 6.4 (kB T/hbar) tau_R (detuning/linewidth). Includes linearized and stochastic Lugiato-Lefever calculations with the full delayed Raman response, independent checks, predictions for silica and silicon nitride devices, and comparisons with published measurements.",
   "creators": [
