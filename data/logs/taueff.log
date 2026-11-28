@@ -1,0 +1,9 @@
+shock tau_R 0.5 fs -> v 0.3478313807512073
+shock tau_R 1.0 fs -> v 0.6885066351904788
+shock tau_R 1.8 fs -> v 1.204080527009163
+shock tau_R 2.5 fs -> v 1.6151969900575598
+shock tau_R 3.0 fs -> v 1.883631039486178
+shock tau_R 4.0 fs -> v 2.359058640443575
+shock tau_R 5.0 fs -> v 2.7613015004983223
+HC {'v_full': np.float64(2.1686749754588286), 'tau_eff_fs': 3.5995527718597753, 'tau_first_moment_fs': np.float64(2.9920479428381626)}
+LA {'v_full': np.float64(2.1816886595352107), 'tau_eff_fs': 3.626925360346804, 'tau_first_moment_fs': np.float64(1.5664871396878017)}

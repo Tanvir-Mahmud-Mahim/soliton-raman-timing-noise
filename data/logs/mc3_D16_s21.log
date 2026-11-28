@@ -1,0 +1,3 @@
+vac MSD slope/eps = 0.6539776179897752 var-growth slope/eps = 0.6710048105880556 var/eps at t=10,20,..: [ 6.035 13.119 18.691 26.04 ] (313s)
+raman MSD slope/eps = 1.8568692872582633 var-growth slope/eps = 1.7825690000366434 var/eps at t=10,20,..: [18.5   33.655 53.306 73.071] (603s)
+Raman/vac diffusion ratio: 2.8393468464042986

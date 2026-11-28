@@ -1,0 +1,4 @@
+HC fig2a {'total_over_vac0': np.float64(4.536951096581947), 'raman_over_vac': np.float64(4.033814774433844), 'vac_over_vac0': np.float64(0.9012948032225164), 'v_drift': np.float64(1.2004798147061995)}
+HC fig2b {'total_over_vac0': np.float64(5.614003877271389), 'raman_over_vac': np.float64(4.85976103664735), 'vac_over_vac0': np.float64(0.958060207943809), 'v_drift': np.float64(0.8233156875169161)}
+LA fig2a {'total_over_vac0': np.float64(4.539331688828271), 'raman_over_vac': np.float64(4.0372439969511005), 'vac_over_vac0': np.float64(0.9011538237130855), 'v_drift': np.float64(1.2034572019940275)}
+LA fig2b {'total_over_vac0': np.float64(5.306507018891323), 'raman_over_vac': np.float64(4.505805629418986), 'vac_over_vac0': np.float64(0.9638020983772552), 'v_drift': np.float64(0.7627436560487237)}
