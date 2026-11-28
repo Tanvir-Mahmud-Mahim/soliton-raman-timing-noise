@@ -1,0 +1,24 @@
+{
+ "name": "kwon_dw8.8_k2.1",
+ "inputs": {
+  "fc_GHz": 22.0,
+  "diameter_mm": 3.0,
+  "D2_kHz": 13.3,
+  "detuning_MHz": 8.8,
+  "kappa_MHz": 2.1,
+  "gamma_per_W_km": 2.7
+ },
+ "tau_s_fs": 198.86893015703993,
+ "FWHM_fs": 350.5462631878143,
+ "Delta": 8.380952380952381,
+ "dw_over_kappa": 4.190476190476191,
+ "g_rad_per_s": 0.001578311613446703,
+ "rows": [
+  {
+   "offset_kHz": 100.0,
+   "vac_only": 8.977555218468422e-38,
+   "total_tau2.49": 3.2501698748991637e-37,
+   "ratio_tau2.49": 3.620328470063864
+  }
+ ]
+}
