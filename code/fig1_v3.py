@@ -21,7 +21,7 @@ TS = 131e-15        # soliton width of device A (Table 1), used in panels (b) an
 def panel_label(ax, s, x=-0.02, y=1.02):
     ax.text(x, y, s, transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="left")
 
-fig = plt.figure(figsize=(5.25, 3.85))
+fig = plt.figure(figsize=(5.25, 3.78))
 
 # ---------------- (a) device schematic ----------------
 a = fig.add_axes([0.0, 0.43, 0.54, 0.55]); a.set_aspect("equal"); a.axis("off")
@@ -62,7 +62,7 @@ wiggle(-1.62, 0.55, -1.08, 0.30)                       # through internal loss (
 wiggle(1.62, 0.55, 1.08, 0.30)
 a.text(-0.30, yb - 0.66, "vacuum noise enters through the coupling\nand the internal loss (total loss rate $\\kappa$)",
        ha="center", va="top", color=C2, fontsize=6.8)
-a.text(0.0, 0.05, "glass vibrations\n(thermal + zero-point)\n= Raman noise", ha="center", va="center", color=C3, fontsize=6.3)
+a.text(0.0, 0.05, "glass vibrations\n(thermal and\nzero-point)\n= Raman noise", ha="center", va="center", color=C3, fontsize=6.3)
 a.set_xlim(-1.8, 1.8); a.set_ylim(-2.15, 1.62)
 a.text(-1.8, 1.62, "(a)", fontsize=8.5, fontweight="bold", va="top")
 
