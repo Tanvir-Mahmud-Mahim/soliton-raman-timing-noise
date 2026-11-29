@@ -144,8 +144,8 @@ def fig3():
 def fig4():
     fd = json.load(open("final_devices.json")); t = json.load(open("final_cal_temperature.json")); c = json.load(open("final_cal_coupling.json"))
     names = ["sim", "fig2a", "fig2b", "fig3d"]; cal = {n: json.load(open(f"calib_{n}.json")) for n in names}
-    fig = plt.figure(figsize=(W2, 3.2)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1])
-    ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
+    fig = plt.figure(figsize=(W2, 3.3)); gs = fig.add_gridspec(2, 3, height_ratios=[1, 1])
+    ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]), fig.add_subplot(gs[1, 2])]
     a = ax[0]; x = np.arange(4); wd = 0.16
     for j, (lbl, col) in enumerate((("shock time 1.8 fs", C3), ("2.49 fs", C1), ("2.7 fs", C4))):
         a.bar(x - 1.5*wd + j*wd, [cal[n]["rows"][j]["300K"]["total_over_vac0"] for n in names], wd, color=col, label=lbl)
@@ -161,7 +161,25 @@ def fig4():
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
     a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
     a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
-    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.015, 25); a.legend(fontsize=7, loc="lower left"); lab(a, "(c) fixed detuning")
+    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.004, 25); a.legend(fontsize=6.5, loc="lower left"); lab(a, "(c) fixed detuning")
+    # (d) detuning scan for device B (full-model runs, kappa/2pi = 0.8 MHz, 10 kHz offset), each curve divided by
+    # its value at the smallest detuning: only how the noise changes with detuning is shown (calibration-free test)
+    p = json.load(open("plan_detuning.json")); X = np.array(p["detunings_MHz"])
+    import glob as _g
+    vac = {}; 
+    for f in _g.glob("abs_devB_dw*.json") + ["abs_devB_k0.8.json"]:
+        d = json.load(open(f)); vac[d["inputs"]["detuning_MHz"]] = d["rows"][0]["vac_only"]
+    v = np.array([vac[x] for x in X])
+    tots = {t: v*np.array(p[f"ratio_tau{t}"]) for t in ("1.80", "2.49", "2.70")}
+    a = ax[3]
+    lo = np.minimum.reduce([tots[t]/tots[t][0] for t in tots]); hi = np.maximum.reduce([tots[t]/tots[t][0] for t in tots])
+    a.fill_between(X, lo, hi, color=C3, alpha=0.3, lw=0)
+    a.loglog(X, tots["2.49"]/tots["2.49"][0], "o-", color=C3, ms=3, label="full model")
+    a.loglog(X, v/v[0], "s--", color=C2, ms=3, label="vacuum only")
+    a.plot([8.9952, 8.9952], [1.4, 30], ":", color=INK2, lw=0.8, label="_published")   # published operating point
+    a.set_xticks([2, 4, 8, 16]); a.set_xticklabels(["2", "4", "8", "16"]); a.minorticks_off()
+    a.set_ylim(0.1, 30); a.set_xlabel(r"Detuning $\delta\omega/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)")
+    a.legend(fontsize=6.3, loc="lower right", handlelength=1.4, borderaxespad=0.3); lab(a, "(d) device B")
     save(fig, "fig4_predictions")
 
 def fig5():
