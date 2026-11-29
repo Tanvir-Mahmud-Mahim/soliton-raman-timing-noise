@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump; v1.7.1: Fig. 1(a) label and size, wording fixes)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
@@ -28,7 +28,7 @@ already shows. This repository contains all code, data, logs and figures behind 
 * **Absolute data.** Jeong et al. (Optica 7, 1108 (2020)) state the linewidth (1.2e7 rad/s), detuning (4.4e7 rad/s) and Kerr shift
   per photon (1.6e-3 rad/s, which fixes gamma = 2.75 /W/km) of a 22 GHz silica wedge comb and measured 7.3e-40 s^2/Hz at 1 MHz.
   Their supplement (Fig. S2) attributes the jitter to intensity-noise coupling and puts the resolution limit just above 1 MHz, so this
-  is an upper limit on the comb's own noise. The stated linewidth equals, within rounding, the intrinsic linewidth from the stated Q.
+  is an upper limit on the comb's own noise. The stated linewidth is within 5% of the intrinsic linewidth from the stated Q (1.82 MHz).
   With 40 mW in the fiber, a soliton at the stated detuning exists only for loaded linewidths of 2.6 to 6.4 MHz (soliton existence
   condition of Herr et al. 2014; `jeong_power.py`); the 16 MHz detuning implied by the spectral width would need at least 75 mW.
   Over the stated linewidth and this range the full model gives 0.65 to 3.8 times the measured upper limit and the vacuum-only model
@@ -78,7 +78,7 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/raman_noise.py` | Raman Langevin noise covariance and Raman/vacuum ratio |
 | `code/silica_models.py` | HC, LA, BW response functions; f_R calibration to the measured peak gain |
 | `code/glaw.py`, `code/ssfs.py` | Material factor G; self-frequency-shift shock time and the FDT relation |
-| `code/cc_check.py`, `code/mc_raman.py` | Independent checks (collective coordinates; stochastic LLE) |
+| `code/cc_check.py`, `code/mc_raman.py` | Separate checks (collective coordinates; stochastic LLE) |
 | `code/final_raman.py` | Device, temperature and loss-rate predictions, fiber calibration |
 | `code/calib.py`, `code/final_cal.py` | Predictions with the shock time fixed to measured values |
 | `code/kwon.py` | Absolute comparison with Kwon et al. (2022), stated 16 MHz detuning |
