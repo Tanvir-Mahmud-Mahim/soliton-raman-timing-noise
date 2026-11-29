@@ -1,0 +1,318 @@
+{
+ "detunings_MHz": [
+  2.2488,
+  3.1803,
+  4.4976,
+  6.3606,
+  8.9952,
+  12.721,
+  17.99
+ ],
+ "tau_s_fs": [
+  489.9984942245573,
+  412.03690575435746,
+  346.4812580373818,
+  291.35409015802855,
+  244.99924711227865,
+  206.02007238541808,
+  173.24255497384428
+ ],
+ "dw_over_kappa": [
+  2.8110000000000004,
+  3.9753750000000005,
+  5.622000000000001,
+  7.950750000000001,
+  11.244000000000002,
+  15.901250000000003,
+  22.4875
+ ],
+ "kappa_MHz": 0.8,
+ "offset_kHz": 10.0,
+ "vac_exponent": 0.5618970851006145,
+ "ratio_tau1.80": [
+  2.3504520541007685,
+  2.8839830324972,
+  3.613269359079799,
+  4.57947376556506,
+  5.744999271371875,
+  6.811760676728124,
+  7.055005630251491
+ ],
+ "total_exponent_tau1.80": 1.1266218987575838,
+ "ends_ratio_tau1.80": 9.668002447167652,
+ "ends_ratio_vac": 3.2210004359963085,
+ "tau1.80|vacuum-only fitted to full-model data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 438.7623665932719,
+  "dof": 6,
+  "p_expected": 1.2861470570604059e-91,
+  "power_p001": 1.0
+ },
+ "tau1.80|vacuum-only fitted to full-model data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 109.69059164831798,
+  "dof": 6,
+  "p_expected": 2.366317927430954e-21,
+  "power_p001": 1.0
+ },
+ "tau1.80|vacuum-only fitted to full-model data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 27.422647912079494,
+  "dof": 6,
+  "p_expected": 0.00012064887021450027,
+  "power_p001": 0.945
+ },
+ "tau1.80|vacuum-only fitted to full-model data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 202.6029054423702,
+  "dof": 4,
+  "p_expected": 1.0356663728241119e-42,
+  "power_p001": 1.0
+ },
+ "tau1.80|vacuum-only fitted to full-model data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 50.65072636059255,
+  "dof": 4,
+  "p_expected": 2.640638129294883e-10,
+  "power_p001": 1.0
+ },
+ "tau1.80|vacuum-only fitted to full-model data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 12.662681590148138,
+  "dof": 4,
+  "p_expected": 0.01304719152656775,
+  "power_p001": 0.66
+ },
+ "tau1.80|full model fitted to vacuum-only data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 438.76236659327185,
+  "dof": 6,
+  "p_expected": 1.2861470570604427e-91,
+  "power_p001": 1.0
+ },
+ "tau1.80|full model fitted to vacuum-only data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 109.69059164831796,
+  "dof": 6,
+  "p_expected": 2.3663179274309886e-21,
+  "power_p001": 1.0
+ },
+ "tau1.80|full model fitted to vacuum-only data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 27.42264791207949,
+  "dof": 6,
+  "p_expected": 0.00012064887021450023,
+  "power_p001": 0.962
+ },
+ "tau1.80|full model fitted to vacuum-only data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 202.6029054423702,
+  "dof": 4,
+  "p_expected": 1.0356663728241119e-42,
+  "power_p001": 1.0
+ },
+ "tau1.80|full model fitted to vacuum-only data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 50.65072636059255,
+  "dof": 4,
+  "p_expected": 2.640638129294883e-10,
+  "power_p001": 1.0
+ },
+ "tau1.80|full model fitted to vacuum-only data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 12.662681590148138,
+  "dof": 4,
+  "p_expected": 0.01304719152656775,
+  "power_p001": 0.635
+ },
+ "ratio_tau2.49": [
+  2.8648583559442944,
+  3.5940269798988025,
+  4.5715656607241915,
+  5.801763516918521,
+  7.088124939033524,
+  7.7926805223493725,
+  7.088573364143841
+ ],
+ "total_exponent_tau2.49": 1.0466780006245167,
+ "ends_ratio_tau2.49": 7.969782467298739,
+ "tau2.49|vacuum-only fitted to full-model data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 350.3098713644451,
+  "dof": 6,
+  "p_expected": 1.3241939131718647e-72,
+  "power_p001": 1.0
+ },
+ "tau2.49|vacuum-only fitted to full-model data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 87.57746784111127,
+  "dof": 6,
+  "p_expected": 9.645361421265504e-17,
+  "power_p001": 1.0
+ },
+ "tau2.49|vacuum-only fitted to full-model data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 21.894366960277818,
+  "dof": 6,
+  "p_expected": 0.0012654114018867027,
+  "power_p001": 0.881
+ },
+ "tau2.49|vacuum-only fitted to full-model data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 210.0880062267803,
+  "dof": 4,
+  "p_expected": 2.5436374156647096e-44,
+  "power_p001": 1.0
+ },
+ "tau2.49|vacuum-only fitted to full-model data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 52.52200155669507,
+  "dof": 4,
+  "p_expected": 1.0728378024267591e-10,
+  "power_p001": 1.0
+ },
+ "tau2.49|vacuum-only fitted to full-model data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 13.130500389173768,
+  "dof": 4,
+  "p_expected": 0.010655439401939653,
+  "power_p001": 0.655
+ },
+ "tau2.49|full model fitted to vacuum-only data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 350.3098713644451,
+  "dof": 6,
+  "p_expected": 1.3241939131718647e-72,
+  "power_p001": 1.0
+ },
+ "tau2.49|full model fitted to vacuum-only data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 87.57746784111127,
+  "dof": 6,
+  "p_expected": 9.645361421265504e-17,
+  "power_p001": 1.0
+ },
+ "tau2.49|full model fitted to vacuum-only data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 21.894366960277818,
+  "dof": 6,
+  "p_expected": 0.0012654114018867027,
+  "power_p001": 0.863
+ },
+ "tau2.49|full model fitted to vacuum-only data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 210.0880062267803,
+  "dof": 4,
+  "p_expected": 2.5436374156647096e-44,
+  "power_p001": 1.0
+ },
+ "tau2.49|full model fitted to vacuum-only data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 52.52200155669507,
+  "dof": 4,
+  "p_expected": 1.0728378024267591e-10,
+  "power_p001": 1.0
+ },
+ "tau2.49|full model fitted to vacuum-only data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 13.130500389173768,
+  "dof": 4,
+  "p_expected": 0.010655439401939653,
+  "power_p001": 0.652
+ },
+ "ratio_tau2.70": [
+  3.020830955427993,
+  3.8080163953863684,
+  4.855879355992082,
+  6.149841470105828,
+  7.430953125434104,
+  7.968311767862274,
+  6.996388671509018
+ ],
+ "total_exponent_tau2.70": 1.0175658383821673,
+ "ends_ratio_tau2.70": 7.459990742228526,
+ "tau2.70|vacuum-only fitted to full-model data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 322.9788618239183,
+  "dof": 6,
+  "p_expected": 9.697682411762391e-67,
+  "power_p001": 1.0
+ },
+ "tau2.70|vacuum-only fitted to full-model data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 80.74471545597957,
+  "dof": 6,
+  "p_expected": 2.5069866148513537e-15,
+  "power_p001": 1.0
+ },
+ "tau2.70|vacuum-only fitted to full-model data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 20.186178863994893,
+  "dof": 6,
+  "p_expected": 0.0025657654282692575,
+  "power_p001": 0.835
+ },
+ "tau2.70|vacuum-only fitted to full-model data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 208.23526715116247,
+  "dof": 4,
+  "p_expected": 6.36739577201214e-44,
+  "power_p001": 1.0
+ },
+ "tau2.70|vacuum-only fitted to full-model data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 52.05881678779062,
+  "dof": 4,
+  "p_expected": 1.340936176323661e-10,
+  "power_p001": 1.0
+ },
+ "tau2.70|vacuum-only fitted to full-model data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 13.014704196947655,
+  "dof": 4,
+  "p_expected": 0.011204169666691827,
+  "power_p001": 0.668
+ },
+ "tau2.70|full model fitted to vacuum-only data|all|sigma0.05": {
+  "n": 7,
+  "chi2_expected": 322.9788618239183,
+  "dof": 6,
+  "p_expected": 9.697682411762391e-67,
+  "power_p001": 1.0
+ },
+ "tau2.70|full model fitted to vacuum-only data|all|sigma0.1": {
+  "n": 7,
+  "chi2_expected": 80.74471545597957,
+  "dof": 6,
+  "p_expected": 2.5069866148513537e-15,
+  "power_p001": 1.0
+ },
+ "tau2.70|full model fitted to vacuum-only data|all|sigma0.2": {
+  "n": 7,
+  "chi2_expected": 20.186178863994893,
+  "dof": 6,
+  "p_expected": 0.0025657654282692575,
+  "power_p001": 0.837
+ },
+ "tau2.70|full model fitted to vacuum-only data|upto9MHz|sigma0.05": {
+  "n": 5,
+  "chi2_expected": 208.23526715116247,
+  "dof": 4,
+  "p_expected": 6.36739577201214e-44,
+  "power_p001": 1.0
+ },
+ "tau2.70|full model fitted to vacuum-only data|upto9MHz|sigma0.1": {
+  "n": 5,
+  "chi2_expected": 52.05881678779062,
+  "dof": 4,
+  "p_expected": 1.340936176323661e-10,
+  "power_p001": 1.0
+ },
+ "tau2.70|full model fitted to vacuum-only data|upto9MHz|sigma0.2": {
+  "n": 5,
+  "chi2_expected": 13.014704196947655,
+  "dof": 4,
+  "p_expected": 0.011204169666691827,
+  "power_p001": 0.638
+ }
+}
