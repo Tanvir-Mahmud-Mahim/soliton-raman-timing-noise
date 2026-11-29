@@ -1,0 +1,25 @@
+{
+ "pump_S": 3.8756849260108326,
+ "name": "sin_liu_shift",
+ "inputs": {
+  "fc_GHz": 19.6,
+  "diameter_mm": 2.32,
+  "D2_kHz": 63.3,
+  "detuning_MHz": 120.5,
+  "kappa_MHz": 18.0,
+  "gamma_per_W_km": 1000.0
+ },
+ "tau_s_fs": 131.6004559639836,
+ "FWHM_fs": 231.97212372771386,
+ "Delta": 13.38888888888889,
+ "dw_over_kappa": 6.694444444444445,
+ "g_rad_per_s": 0.3588083153398403,
+ "rows": [
+  {
+   "offset_kHz": 1.0,
+   "vac_only": 2.519200699425686e-31,
+   "total_tau0.45": 4.469498764418737e-31,
+   "ratio_tau0.45": 1.7741733580169574
+  }
+ ]
+}
