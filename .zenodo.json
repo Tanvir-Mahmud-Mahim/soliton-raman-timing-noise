@@ -25,5 +25,25 @@
     "quantum noise",
     "Lugiato-Lefever equation"
   ],
-  "version": "1.7.3"
+  "version": "1.7.4",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Tanvir-Mahmud-Mahim/soliton-raman-timing-noise/tree/v1.7.4",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24641839",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22826765",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
 }
