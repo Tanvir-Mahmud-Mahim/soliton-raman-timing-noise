@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump; v1.7.1: Fig. 1(a) label and size, wording fixes; v1.7.2: README and metadata wording matched to the paper; v1.7.3: drift shock time solved exactly instead of read off a straight line (3.58 fs, HC), Bao et al. Eq. (1) check with the pulse width from the half-maximum width (within 3.5%); v1.7.4: sqzcomb 0.20.0 cited by its Zenodo DOI, and the Zenodo record links the sqzcomb and labplan versions used; v1.7.5: Fig. 3(a) axis reads "separate calculation", plain wording in the checks table; v1.7.6: README states the device B comparison window in two parts and the precision of the published diffusion values)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump; v1.7.1: Fig. 1(a) label and size, wording fixes; v1.7.2: README and metadata wording matched to the paper; v1.7.3: drift shock time solved exactly instead of read off a straight line (3.58 fs, HC), Bao et al. Eq. (1) check with the pulse width from the half-maximum width (within 3.5%); v1.7.4: sqzcomb 0.20.0 cited by its Zenodo DOI, and the Zenodo record links the sqzcomb and labplan versions used; v1.7.5: Fig. 3(a) axis reads "separate calculation", plain wording in the checks table; v1.7.6: README states the device B comparison window in two parts and the precision of the published diffusion values; v1.7.7: device B factors also given against Eq. (1) of Bao et al. as stated, and a check that their Allan-deviation model line is reproduced)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass should add a second noise:
@@ -42,9 +42,10 @@ already shows. This repository contains all code, data, logs and figures behind 
   the resonance of one mode by three linewidths changes the Raman-to-vacuum ratio by at most 0.3%; a shift of ten linewidths
   lowers the vacuum part by 46% and the ratio by 5% (`data/mc_ring_N2048.json`). Without a crossing the full-ring grid gives
   the same ratio as the shorter grid used elsewhere (5.1919). An earlier test on the shorter grid (`mc_test.py`) agrees.
-* **Comparison window and model choice.** Over 10 to 100 kHz the predicted total for device B is 5.7 to 7.4 times the
-  vacuum-only model (about 2.4 to 2.7 times in Allan deviation), rising to 6.0 to 8.2 times at 1 MHz, close to the linewidth
-  (`offsets.py`). Bao et al. report that the device B Allan deviation follows the vacuum-only model at short times and that
+* **Comparison window and model choice.** Over 10 to 100 kHz the predicted total for device B is 5.7 to 7.4 times our
+  vacuum-only model, or 5.4 to 7.0 times Eq. (1) of Bao et al. with their stated parameters, the curve their data follow
+  (2.3 to 2.7 times in Allan deviation); our vacuum-only spectrum is 5 to 7% below that curve (`offsets.py`,
+  `reconcile_B.py`). Bao et al. report that the device B Allan deviation follows the vacuum-only model at short times and that
   the diffusion coefficient, extrapolated to zero added noise, is close to that model (their Fig. 1f); added noise raising the
   Allan deviation 1.6 and 2.2 times was resolved, so the prediction lies above both. Scaling the Lin-Agrawal response instead of
   Hollenbeck-Cantrell to the same shock times changes the device-B result by at most 0.34% (`calib_la.py`).
@@ -54,9 +55,10 @@ already shows. This repository contains all code, data, logs and figures behind 
 * **Silicon nitride.** Shock times 0.64-0.73 fs give G = 0.16-0.18; for the 19.6 GHz comb of Liu et al. (2020),
   R = 1.1-1.2 from the law and a total of 2.1-2.2 times the vacuum-only diffusion from the full model, i.e. Raman noise
   would roughly double the fundamental floor.
-* **What would reconcile device B.** In the full model the device B data would be matched if the loaded linewidth were
-  2.2-2.6 MHz instead of the stated 0.8 MHz, or the pulse energy 5.7-7.4 times the stated 100 pJ (which equals the soliton
-  energy for gamma = 2.7 /W/km), or the measurement's time scale off by 2.4-2.7 (`reconcile_B.py`).
+* **What would reconcile device B.** In the full model the device B data (Eq. (1) of Bao et al. with the stated parameters)
+  would be matched if the loaded linewidth were 2.1-2.5 MHz instead of the stated 0.8 MHz, or the pulse energy 5.4-7.0 times
+  the stated 100 pJ (which equals the soliton energy for gamma = 2.7 /W/km), or the measurement's time scale off by 2.3-2.7;
+  against our own vacuum-only model the factors are 2.2-2.6 MHz, 5.7-7.4 and 2.4-2.7 (`reconcile_B.py`).
 * **A test without calibration.** For device B the vacuum-only noise grows about as detuning^0.56 from 2.25 to 18 MHz and the
   full model as detuning^1.02-1.13. Fitting each model with a free overall scale to five simulated readings from 2.25 to 9 MHz,
   with a 10% error each, rejects the wrong model (p < 0.01) in every simulated data set; with 20%, in about two thirds
@@ -80,6 +82,7 @@ already shows. This repository contains all code, data, logs and figures behind 
 | Law vs exact (no deterministic shift) | within 3% | `glaw.py`, `predictions.py` |
 | Grid N = 512 / 1024 / 2048 | ratio unchanged (8.8437) | `extra.py`, `data/extra.json` |
 | Vacuum part vs Bao et al. Eq. (1), 1-100 kHz (width = FWHM/1.763) | within 3.5% | `vac_check.py`, `data/vac_check.json` |
+| Bao et al. Eq. (S1) with their Eq. (1), device B | Allan deviation 0.20 fs at 1 us, 0.66 fs at 10 us, as on the vacuum-only line of their Fig. 1f | `bao_allan_check.py`, `data/bao_allan_check.json` |
 | Gain calibration of the Lin-Agrawal model | f_R = 0.244 (their value 0.245) | `silica_models.py` |
 | Full delayed response | residual for a rigid shift of the pulse < 3.2e-10 | `lle_full.py` |
 
@@ -98,7 +101,8 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/final_raman.py` | Device, temperature and loss-rate predictions, fiber calibration |
 | `code/calib.py`, `code/final_cal.py` | Predictions with the shock time fixed to measured values |
 | `code/kwon.py` | Absolute comparison with Kwon et al. (2022), stated 16 MHz detuning |
-| `code/reconcile_B.py` | What would make the full model match the device B data: loaded linewidth 2.2 to 2.6 MHz instead of 0.8 MHz, pulse energy 5.7 to 7.4 times the stated 100 pJ, or time scale off by 2.4 to 2.7 (`data/reconcile_B.json`, from `data/abs_devB_k*.json`) |
+| `code/reconcile_B.py` | What would make the full model match the device B data, Eq. (1) of Bao et al. with the stated parameters: loaded linewidth 2.1 to 2.5 MHz instead of 0.8 MHz, pulse energy 5.4 to 7.0 times the stated 100 pJ, or time scale off by 2.3 to 2.7 (2.2 to 2.6 MHz, 5.7 to 7.4 and 2.4 to 2.7 against our own vacuum-only model, which is 5 to 7% below that curve); also the energy (105 pJ) and width (241.5 fs) of our device B soliton (`data/reconcile_B.json`, from `data/abs_devB_k*.json`) |
+| `code/bao_allan_check.py` | Allan deviation of the vacuum-only model of Bao et al. for device B from their Eq. (S1) and Eq. (1): 0.20 fs at 1 us and 0.66 fs at 10 us, as on the line of their Fig. 1f (`data/bao_allan_check.json`) |
 | `code/plan_detuning.py` | Detuning-scan test for device B with no absolute calibration: full-model runs from 2.25 to 18 MHz (`data/abs_devB_dw*.json`), fits with a free scale and chi-squared p-values using labplan (https://github.com/TaN-MM-Org/labplan, doi:10.5281/zenodo.22826765); `data/plan_detuning.json` |
 | `code/sqz_crosscheck.py` | Vacuum diffusion recomputed with the soliton solver and noise matrix of sqzcomb 0.20.0 (https://github.com/TaN-MM-Org/sqzcomb, archived at https://doi.org/10.5281/zenodo.24641839): agrees with the exact theory to 0.06 percent (`data/sqz_crosscheck.json`) |
 | `code/sqz20_crosscheck.py` | Full model recomputed with sqzcomb 0.20.0 (commit 5e6f8c0, https://doi.org/10.5281/zenodo.24641839), a separate implementation that imports none of this code: devices A and B, device B at 2.4 MHz and the ends of the detuning scan agree within 0.03 percent; absolute vacuum-only spectra within 0.1 percent (`data/sqz20_crosscheck.json`) |
