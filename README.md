@@ -4,7 +4,7 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d))
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
 entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
@@ -82,6 +82,9 @@ already shows. This repository contains all code, data, logs and figures behind 
 | `code/final_raman.py` | Device, temperature and loss-rate predictions, fiber calibration |
 | `code/calib.py`, `code/final_cal.py` | Predictions with the shock time fixed to measured values |
 | `code/kwon.py` | Absolute comparison with Kwon et al. (2022), stated 16 MHz detuning |
+| `code/reconcile_B.py` | What would make the full model match the device B data: loaded linewidth 2.2 to 2.6 MHz instead of 0.8 MHz, pulse energy 5.7 to 7.4 times the stated 100 pJ, or time scale off by 2.4 to 2.7 (`data/reconcile_B.json`, from `data/abs_devB_k*.json`) |
+| `code/plan_detuning.py` | Detuning-scan test for device B with no absolute calibration: full-model runs from 2.25 to 18 MHz (`data/abs_devB_dw*.json`), fits with a free scale and chi-squared p-values using labplan (https://github.com/TaN-MM-Org/labplan, doi:10.5281/zenodo.22826765); `data/plan_detuning.json` |
+| `code/sqz_crosscheck.py` | Vacuum diffusion recomputed with the soliton solver and noise matrix of sqzcomb (https://github.com/TaN-MM-Org/sqzcomb, doi:10.5281/zenodo.22015375): agrees with the exact theory to 0.06 percent (`data/sqz_crosscheck.json`) |
 | `code/cd_check.py` | Long-pulse limit: reproduces the fiber Raman-jitter result of Corney and Drummond (J. Opt. Soc. Am. B 18, 153 (2001)) and their printed F(0) = 4.6e-2 (`data/cd_check.json`) |
 | `code/shape_bound.py` | Eq. (4) can only underestimate G, whatever the response shape; (x/2)coth(x/2) at 1, 3, 5 THz and its weighted mean for HC, LA, BW (`data/shape_bound.json`) |
 | `code/absolute.py` | Absolute timing spectrum for stated device parameters (Jeong et al. 2020; Kwon et al. 2022 at 2.84 and 8.8 MHz); full model for the silicon nitride comb of Liu et al. 2020 (`data/abs_sin_liu.json`: 2.09 to 2.24 times the vacuum-only diffusion for shock times 0.64 to 0.73 fs, against 2.08 to 2.23 from the simple law) |
@@ -117,6 +120,9 @@ python jeong_power.py; python absolute.py jeong_k2.6 21.96 3 16.5 7.0 2.6 2.75 1
   PUMP_F2=3.799 python absolute.py jeong_k3.65_phys 21.96 3 16.5 7.0 3.65 2.75 100,300,1000 uses the physical pump)
 python absolute.py sin_liu 19.6 2.32 63.3 120.5 18 1000 1,10,100 0.64,0.685,0.73   (silicon nitride; the ratio does not depend on gamma or ring length)
 python cd_check.py; python shape_bound.py
+for k in 0.8 1.6 2.4 3.2; do python absolute.py devB_k$k 9.3458 7.0028 3.7236 8.9952 $k 2.7 10,30,100 1.8,2.49,2.7; done; python reconcile_B.py
+for d in 2.2488 3.1803 4.4976 6.3606 12.721 17.990; do python absolute.py devB_dw$d 9.3458 7.0028 3.7236 $d 0.8 2.7 10,30,100 1.8,2.49,2.7; done
+pip install labplan==0.7.0 sqzcomb==0.19.0; python plan_detuning.py; python sqz_crosscheck.py
 python fig1_v3.py ../figures/ ; python figs_v2.py ../figures/ fig2 fig3 fig4 fig5
 ```
 Single runs take minutes to about an hour on one core. Scripts read and write JSON in the working directory; before
