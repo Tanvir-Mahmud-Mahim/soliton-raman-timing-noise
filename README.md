@@ -4,10 +4,10 @@ Code and data for **"The Raman self-frequency shift predicts thermal timing nois
 (T. M. Mahim, M. M. Rahman, A. S. M. Mohsin, BRAC University; manuscript in preparation).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623372.svg)](https://doi.org/10.5281/zenodo.24623372)
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump; v1.7.1: Fig. 1(a) label and size, wording fixes)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24623372 (all versions; v1.0.1: 10.5281/zenodo.24623909, v1.0.0: 10.5281/zenodo.24623373; v1.1.0: 10.5281/zenodo.24625850, adds the absolute comparisons and the mode-crossing test; v1.1.1: figure layout fixes; v1.2.0: full-ring mode-crossing test, comparison window, model check, device A energy; v1.3.0: pump-power check of the Jeong et al. parameters; v1.3.1: figure legends and labels moved off the data, with an automatic check; v1.3.2: Figs. 4 and 5 resized for the 10-page layout; v1.3.3: the label check also counts shaded bands and twin axes and requires a small gap, Fig. 5 labels moved off the bands, Fig. 1(c) noise on a log axis so the 77 K and 0 K curves can be told apart; v1.4.0: full-model run for the silicon nitride comb, wording fixes; v1.5.0: fiber-limit check against Corney and Drummond, shape-independent bound on Eq. (4), Figs. 2 and 4 resized; v1.6.0: device B linewidth and detuning scans, calibration-free detuning test with labplan, vacuum part checked with sqzcomb, Fig. 4(d); v1.7.0: full model checked with sqzcomb 0.20.0; mode-crossing offsets are counted toward the red, +1 THz meaning 1 THz below the pump; v1.7.1: Fig. 1(a) label and size, wording fixes; v1.7.2: README and metadata wording matched to the paper)
 
 A soliton microcomb's pulse train wanders in time. The usual "fundamental" picture is that vacuum noise,
-entering through the cavity loss, kicks the soliton (quantum diffusion). The glass adds a second noise:
+entering through the cavity loss, kicks the soliton (quantum diffusion). The glass should add a second noise:
 its thermal and zero-point vibrations kick the soliton through the Raman response. By the
 fluctuation-dissipation theorem this noise is fixed by the Raman self-frequency shift that every soliton
 already shows. This repository contains all code, data, logs and figures behind the paper.
@@ -36,8 +36,8 @@ already shows. This repository contains all code, data, logs and figures behind 
   For Kwon et al. (Nat. Commun. 13, 381 (2022), -141 dBc/Hz at 100 kHz) the stated detuning (16 MHz) does not match the stated
   dispersion and 350 fs width (2.8 or 8.8 MHz) and no loaded linewidth is given (also not in their Supplementary Information);
   across these readings the vacuum-only model gives -153.6 to -145.8 dBc/Hz and the full model -150.8 to -137.9 dBc/Hz, and the
-  authors place their noise within 10 dB above their own vacuum-only projection, so that measurement cannot separate the models.
-  The decisive comparison is device B of Bao et al.
+  authors place their noise within 10 dB of their projected quantum (vacuum-only) noise, so that measurement cannot separate the models.
+  The strongest comparison is device B of Bao et al.
 * **Mode crossings.** On a grid spanning the full ring (every grid mode is one physical comb mode; `mc_ring.py`), shifting
   the resonance of one mode by three linewidths changes the Raman-to-vacuum ratio by at most 0.3%; a shift of ten linewidths
   lowers the vacuum part by 46% and the ratio by 5% (`data/mc_ring_N2048.json`). Without a crossing the full-ring grid gives
@@ -49,7 +49,18 @@ already shows. This repository contains all code, data, logs and figures behind 
   If the energy is the value in error, the prediction exceeds the data by 2.5 to 2.9 times (4.5 to 5.3 if the energy is right).
   Device C (Fig. 3d of Bao et al.) has bound co-propagating solitons and is not a diffusion test.
 * **Silicon nitride.** Shock times 0.64-0.73 fs give G = 0.16-0.18; for the 19.6 GHz comb of Liu et al. (2020),
-  R = 1.1-1.2, i.e. Raman noise roughly doubles the fundamental floor.
+  R = 1.1-1.2 from the law and a total of 2.1-2.2 times the vacuum-only diffusion from the full model, i.e. Raman noise
+  would roughly double the fundamental floor.
+* **What would reconcile device B.** In the full model the device B data would be matched if the loaded linewidth were
+  2.2-2.6 MHz instead of the stated 0.8 MHz, or the pulse energy 5.7-7.4 times the stated 100 pJ (which equals the soliton
+  energy for gamma = 2.7 /W/km), or the measurement's time scale off by 2.4-2.7 (`reconcile_B.py`).
+* **A test without calibration.** For device B the vacuum-only noise grows about as detuning^0.56 from 2.25 to 18 MHz and the
+  full model as detuning^1.02-1.13. Fitting each model with a free overall scale to five simulated readings from 2.25 to 9 MHz,
+  with a 10% error each, rejects the wrong model (p < 0.01) in every simulated data set; with 20%, in about two thirds
+  (`plan_detuning.py`, labplan). These numbers are planning estimates, not data.
+* **Cross-checks.** For long pulses the law reduces to the fiber result of Corney and Drummond (`cd_check.py`); a separate
+  implementation (sqzcomb 0.20.0, written by one of the authors, sharing no code with this repository) reproduces the
+  full-model ratios within 0.03% (`sqz20_crosscheck.py`).
 * **Tests.** 21.9 GHz device: 5.2 times vacuum-only at 300 K, 2.1 at 77 K. At fixed detuning, lowering κ/2π from 8.4 to
   1.05 MHz raises the diffusion 20.4x (vacuum-only 9.2x).
 
