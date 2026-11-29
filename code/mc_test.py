@@ -1,7 +1,9 @@
 """Robustness of the Raman-to-vacuum ratio to an avoided mode crossing (device A of Table 1, shock time 2.49 fs).
 A crossing is modeled as a shift of the resonance frequency of one comb mode of the simulation grid
 (units of kappa/2 in the normalized LLE). We report the vacuum part (with the Raman shift), the Raman/vacuum
-ratio R and the total, relative to the case without crossing, at low offset (omega = 1e-3 kappa/2)."""
+ratio R and the total, relative to the case without crossing, at low offset (omega = 1e-3 kappa/2).
+Offsets are counted toward the red: a positive offset (in THz) is a positive mode number, which lies below the pump
+(the soliton's spectral center moves to positive mode numbers under the Raman drag); +1 THz is 1 THz below the pump."""
 import numpy as np, json, sys, warnings; warnings.filterwarnings("ignore")
 import lle_mc
 from lle_full_mc import SolitonFR

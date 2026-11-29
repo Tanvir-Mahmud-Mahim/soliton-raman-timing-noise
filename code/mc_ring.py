@@ -1,7 +1,9 @@
 """Avoided mode crossing on a full-round-trip grid: every grid mode is one physical comb mode (device A of
 Table 1, shock time 2.49 fs). One physical mode at a chosen frequency offset gets a resonance shift
 (units of kappa/2 in the normalized LLE). Reports the vacuum part (with the Raman shift), the Raman/vacuum
-ratio R and the total, at low offset. Usage: python mc_ring.py N case1 case2 ...  with case = fTHz:shift or 'none'."""
+ratio R and the total, at low offset. Usage: python mc_ring.py N case1 case2 ...  with case = fTHz:shift or 'none'.
+Offsets are counted toward the red: a positive offset (in THz) is a positive mode number, which lies below the pump
+(the soliton's spectral center moves to positive mode numbers under the Raman drag); +1 THz is 1 THz below the pump."""
 import numpy as np, json, sys, os, time, warnings; warnings.filterwarnings("ignore")
 import lle_mc
 from lle_full_mc import SolitonFR
