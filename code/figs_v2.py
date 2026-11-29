@@ -132,7 +132,7 @@ def fig3():
     ex = [d[f"{m}_300K"] for d in p.values() for m in ("HC", "LA")]; lw = [d["dw_over_kappa"]*d[f"G_{m}_300K"] for d in p.values() for m in ("HC", "LA")]
     a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3): HC, LA")
     lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(0.2, 60)
-    a.set_xlabel("exact linear theory"); a.set_ylabel("independent method"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
+    a.set_xlabel("exact linear theory"); a.set_ylabel("separate calculation"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
     a = ax[1]; w = np.array(sp["w_over_kappa"])
     a.loglog(w, sp["vac_noRaman"], color=INK2, ls=":", label="vacuum-only model")
     a.loglog(w, sp["vac"], color=C2, label="vacuum, with Raman shift")
