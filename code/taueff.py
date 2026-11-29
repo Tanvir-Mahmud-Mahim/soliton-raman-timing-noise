@@ -16,10 +16,11 @@ def v_of(tau_fs):
     return vshock[tau_fs]
 for tau in (0.5, 1.0, 1.8, 2.5, 3.0, 4.0, 5.0):
     print("shock tau_R", tau, "fs -> v", v_of(tau), flush=True)
-out["shock_v"] = vshock
 for m in ("HC", "LA"):
     s = SolitonFR(D, S, st, m, fR_cal(m)); taus = sorted(vshock); vs = [vshock[t] for t in taus]
-    teff = float(np.interp(s.v, vs, taus))
-    out[m] = dict(v_full=s.v, tau_eff_fs=teff, tau_first_moment_fs=fR_cal(m)*first_moment(m)*1e15)
+    t_lin = float(np.interp(s.v, vs, taus))   # straight-line reading between grid points (biased: v(tau) is concave)
+    teff = brentq(lambda t: v_of(t) - s.v, 0.5, 5.0, xtol=1e-4)   # exact crossing
+    out[m] = dict(v_full=s.v, tau_eff_fs=teff, tau_eff_linear_interp_fs=t_lin, tau_first_moment_fs=fR_cal(m)*first_moment(m)*1e15)
     print(m, out[m], flush=True)
+out["shock_v"] = {str(k): v for k, v in sorted(vshock.items())}
 json.dump(out, open("taueff.json", "w"), indent=1)
