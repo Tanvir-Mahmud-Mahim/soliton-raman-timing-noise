@@ -127,10 +127,10 @@ def fig3():
     cc = {k: x for k, x in v["check1_collective_coordinate"].items() if isinstance(x, dict)}
     a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates")
     mc6 = v["check2_stochastic_nonlinear_LLE"]["D6_N128_L8_dt8e-4"]; mc16 = v["check2_stochastic_nonlinear_LLE"]["D16_N128_L6_dt4e-4"]
-    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE: vacuum")
-    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE: Raman")
+    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE, vacuum")
+    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE, Raman")
     ex = [d[f"{m}_300K"] for d in p.values() for m in ("HC", "LA")]; lw = [d["dw_over_kappa"]*d[f"G_{m}_300K"] for d in p.values() for m in ("HC", "LA")]
-    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3): HC, LA")
+    a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3), HC and LA")
     lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(0.2, 60)
     a.set_xlabel("exact linear theory"); a.set_ylabel("separate calculation"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
     a = ax[1]; w = np.array(sp["w_over_kappa"])
@@ -194,7 +194,7 @@ def fig5():
             a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], "-", color=INK2, lw=1.2)
             a.plot([p_["dk"], p_["dk2"]], [p_["R"], p_["R2"]], p_.get("mk", "s"), color="white", ms=4.5, mec=INK, mew=0.8)
             xm, ym = np.sqrt(p_["dk"]*p_["dk2"]), np.sqrt(p_["R"]*p_["R2"])      # middle of the range (log axes)
-            a.annotate("22 GHz comb of\nJeong et al.:\nlinewidths allowed\nby its pump power", (xm, ym), xytext=(1.75, 2.0), textcoords="data",
+            a.annotate("22 GHz comb of\nJeong et al., for\nlinewidths allowed\nby its pump power", (xm, ym), xytext=(1.75, 2.0), textcoords="data",
                        fontsize=6.6, ha="right", va="bottom", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6, shrinkA=1, shrinkB=2))
             continue
         a.plot(p_["dk"], p_["R"], p_.get("mk", "o"), color=col, ms=5, mec=INK, mew=0.5)
