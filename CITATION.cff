@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "soliton-raman-timing-noise: code and data for the Raman self-frequency shift and thermal timing noise in soliton microcombs"
-version: 1.7.13
-date-released: 2026-12-01
+version: 1.7.14
+date-released: 2026-12-03
 license: Apache-2.0
 doi: 10.5281/zenodo.24623372
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/soliton-raman-timing-noise"
