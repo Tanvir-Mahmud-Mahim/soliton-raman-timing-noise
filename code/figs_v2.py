@@ -125,14 +125,14 @@ def fig3():
     fig, ax = plt.subplots(1, 2, figsize=(W2, 2.1))
     a = ax[0]
     cc = {k: x for k, x in v["check1_collective_coordinate"].items() if isinstance(x, dict)}
-    a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="collective coordinates")
+    a.plot([x["exact"] for x in cc.values()], [x["cc"] for x in cc.values()], "o", color=C1, ms=4, label="rigid-pulse model")
     mc6 = v["check2_stochastic_nonlinear_LLE"]["D6_N128_L8_dt8e-4"]; mc16 = v["check2_stochastic_nonlinear_LLE"]["D16_N128_L6_dt4e-4"]
-    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="stochastic LLE, vacuum")
-    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="stochastic LLE, Raman")
+    a.plot([mc6["vac_exact"]] + [mc16["vac_exact"]]*2, [mc6["vac_mc"]] + mc16["vac_mc"], "s", color=C2, ms=4, label="direct simulation, vacuum")
+    a.plot([mc6["raman_exact"]] + [mc16["raman_exact"]]*2, [mc6["raman_mc"]] + mc16["raman_mc"], "^", color=C3, ms=5, label="direct simulation, Raman")
     ex = [d[f"{m}_300K"] for d in p.values() for m in ("HC", "LA")]; lw = [d["dw_over_kappa"]*d[f"G_{m}_300K"] for d in p.values() for m in ("HC", "LA")]
     a.plot(ex, lw, "D", color=C4, ms=3.5, label="Eq. (3), HC and LA")
     lim = [0.2, 20]; a.plot(lim, lim, color=INK2, lw=0.8); a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(lim); a.set_ylim(0.2, 60)
-    a.set_xlabel("exact linear theory"); a.set_ylabel("separate calculation"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
+    a.set_xlabel("exact theory"); a.set_ylabel("separate calculation"); a.legend(fontsize=6.3, loc="upper left", handletextpad=0.2, borderaxespad=0.3, labelspacing=0.3); lab(a, "(a)")
     a = ax[1]; w = np.array(sp["w_over_kappa"])
     a.loglog(w, sp["vac_noRaman"], color=INK2, ls=":", label="vacuum-only model")
     a.loglog(w, sp["vac"], color=C2, label="vacuum, with Raman shift")
