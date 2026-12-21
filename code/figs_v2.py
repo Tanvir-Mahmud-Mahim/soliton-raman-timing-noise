@@ -114,8 +114,8 @@ def fig2():
     a = ax[1]
     a.axhspan(PREF*1.8, PREF*2.7, color=C3, alpha=0.18, lw=0, label=r"measured $\tau_R$")
     for m, c in (("HC", C1), ("LA", C2)):
-        a.plot(ts, d[m]["G300"], color=c, label=f"{m}, Eq. (3)")
-        a.plot(ts[::3], np.array(d[m]["G300_classical"])[::3], "o", color=c, ms=3, label=f"{m}, Eq. (4)")
+        a.plot(ts, d[m]["G300"], color=c, label=f"{m}, exact")
+        a.plot(ts[::3], np.array(d[m]["G300_classical"])[::3], "o", color=c, ms=3, label=f"{m}, from $\\tau_R$")
     a.set_xlabel(r"Soliton width $\tau_s$ (fs)"); a.set_ylabel(r"$G$ at 300 K"); a.set_ylim(0, 1.15)
     a.legend(fontsize=6.5, loc="lower left", ncol=2, columnspacing=0.6, handlelength=1.2, handletextpad=0.4); lab(a, "(b)")
     save(fig, "fig2_fdt")
@@ -159,9 +159,9 @@ def fig4():
     a.set_xlabel("Temperature (K)"); a.set_ylabel("diffusion / vacuum-only"); a.set_ylim(0, None); lab(a, "(b) device A")
     a = ax[2]; rows = c["rows"]; k = np.array([r["kappa_MHz"] for r in rows])
     v0 = np.array([r["vac0_phys"] for r in rows]); tot = np.array([r["total_phys"] for r in rows]); ref = np.interp(2.1, k, v0)
-    a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="full model")
+    a.loglog(k, v0/ref, "s--", color=C2, ms=3, label="vacuum only"); a.loglog(k, tot/ref, "o-", color=C3, ms=3, label="with Raman noise")
     a.set_xticks([1, 2, 4, 8]); a.set_xticklabels(["1", "2", "4", "8"]); a.minorticks_off()
-    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.004, 25); a.legend(fontsize=6.5, loc="lower left"); lab(a, "(c) fixed detuning")
+    a.set_xlabel(r"Loss rate $\kappa/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)"); a.set_ylim(0.004, 25); a.legend(fontsize=6.0, loc="lower left", handlelength=1.1, handletextpad=0.3, borderaxespad=0.3); lab(a, "(c) device A")
     # (d) detuning scan for device B (full-model runs, kappa/2pi = 0.8 MHz, 10 kHz offset), each curve divided by
     # its value at the smallest detuning: only how the noise changes with detuning is shown (calibration-free test)
     p = json.load(open("plan_detuning.json")); X = np.array(p["detunings_MHz"])
@@ -174,12 +174,12 @@ def fig4():
     a = ax[3]
     lo = np.minimum.reduce([tots[t]/tots[t][0] for t in tots]); hi = np.maximum.reduce([tots[t]/tots[t][0] for t in tots])
     a.fill_between(X, lo, hi, color=C3, alpha=0.3, lw=0)
-    a.loglog(X, tots["2.49"]/tots["2.49"][0], "o-", color=C3, ms=3, label="full model")
+    a.loglog(X, tots["2.49"]/tots["2.49"][0], "o-", color=C3, ms=3, label="with Raman noise")
     a.loglog(X, v/v[0], "s--", color=C2, ms=3, label="vacuum only")
     a.plot([8.9952, 8.9952], [1.4, 30], ":", color=INK2, lw=0.8, label="_published")   # published operating point
     a.set_xticks([2, 4, 8, 16]); a.set_xticklabels(["2", "4", "8", "16"]); a.minorticks_off()
     a.set_ylim(0.1, 30); a.set_xlabel(r"Detuning $\delta\omega/2\pi$ (MHz)"); a.set_ylabel("diffusion (relative)")
-    a.legend(fontsize=6.3, loc="lower right", handlelength=1.4, borderaxespad=0.3); lab(a, "(d) device B")
+    a.legend(fontsize=6.0, loc="lower right", handlelength=1.1, handletextpad=0.3, borderaxespad=0.3); lab(a, "(d) device B")
     save(fig, "fig4_predictions")
 
 def fig5():
